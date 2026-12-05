@@ -1,5 +1,5 @@
 // เก็บหน้าและภาพไว้ในเครื่อง ให้เปิดได้แม้เน็ตในจีนหลุด — หน้า index ดึงใหม่ก่อน (ได้ฉบับล่าสุด) ภาพใช้ของในเครื่องก่อน
-const V='cn2026-v2';
+const V='cn2026-v3';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(['./','index.html'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
