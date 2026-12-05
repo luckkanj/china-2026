@@ -232,6 +232,13 @@ dialog h3{margin:0 0 4px}
 .eat .ei{font-size:22px;line-height:1.2;flex:none}.eat .eb{min-width:0;flex:1}.eat .z{font:14px var(--zh);color:var(--ink2)}
 .eat .ex{font-size:14px;color:var(--ink2);margin-top:2px}.eat .er{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;margin-top:2px}
 .src{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin:6px 4px 0 0}.src.rv{background:#e3f1e8;color:var(--ok)}.src.gen{background:#eee;color:var(--ink2)}
+#rvBox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.82);display:none;overflow:auto;-webkit-overflow-scrolling:touch}#rvBox.on{display:block}
+#rvBox .rvin{max-width:620px;margin:0 auto;padding:10px}#rvBox .rvh{position:sticky;top:0;display:flex;gap:8px;align-items:flex-start;color:#fff;background:rgba(0,0,0,.7);padding:8px 4px;font-size:14px}
+#rvBox .rvh span{flex:1}#rvBox .x{background:#fff;border:0;border-radius:99px;padding:6px 14px;font-family:inherit;font-weight:700;font-size:14px;color:#222;flex:none}#rvBox img{width:100%;border-radius:8px;display:block}
+.am.rvb{color:#7a4b00;border-color:#d9a441;background:#fff8e6;font:inherit;font-size:13px;cursor:pointer}
+.rvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.rvg button{border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:0;overflow:hidden;text-align:left;font:inherit;cursor:pointer}
+.rvg img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}.rvg span{display:block;font-size:12px;line-height:1.35;padding:5px 6px;color:var(--ink2)}
+.rvg-h{margin:22px 0 4px}.rvg-c{margin:12px 0 6px}
 .docidx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
 .docidx button{text-align:left;border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:700;cursor:pointer;line-height:1.3}
 .docidx button span{display:block;font-size:12px;font-weight:400;color:var(--ink2)}
@@ -338,7 +345,7 @@ dialog h3{margin:0 0 4px}
     <div class="panel">
       <label class="f" for="rate">1 หยวน = กี่บาท</label>
       <input type="number" id="rate" step="0.01" inputmode="decimal">
-      <p class="small muted" style="margin:6px 0 0">ตั้งต้น 4.50 ตามรีวิวที่เซฟไว้ (300 หยวน = 1,350 บาท) แก้ให้ตรงเรตที่แลกจริงได้</p>
+      <p class="small muted" style="margin:6px 0 0">ตั้งต้น 4.50 ตามรีวิวที่เซฟไว้ (300 หยวน = 1,350 บาท) แก้ให้ตรงเรตที่แลกจริงได้ <button type="button" class="am rvb" data-rv="tk_fee">🖼 ภาพรีวิว</button></p>
       <div class="row2" style="margin-top:12px"><button class="btn ghost" id="bCsv">ส่งออก CSV</button><button class="btn red" id="bReset">ล้างรายการทั้งหมด</button></div>
     </div>
   </div>
@@ -521,7 +528,7 @@ const DAYS=[
    {t:'~00:30',b:'เช็กอิน Anlige (3 คืน)',doc:'hcd',s:'ค่าห้อง CNY 626 จ่ายที่โรงแรม',p:'hotelCD',tag:'ok'}
   ],
   notes:[
-   {red:1,h:'ก่อนขึ้นเครื่อง ทักโรงแรมว่าจะถึงราวเที่ยงคืน',x:'ทักผ่านแชตใน Trip.com หรือขอ WeChat ของโรงแรมไว้ จากรีวิวที่เซฟไว้: ถ้าถึงดึก โรงแรมจะให้ส่งรูปพาสปอร์ตทาง WeChat แล้วส่งรหัสเข้าห้องมาให้'}
+   {red:1,h:'ก่อนขึ้นเครื่อง ทักโรงแรมว่าจะถึงราวเที่ยงคืน',x:'ทักผ่านแชตใน Trip.com หรือขอ WeChat ของโรงแรมไว้ จากรีวิวที่เซฟไว้: ถ้าถึงดึก โรงแรมจะให้ส่งรูปพาสปอร์ตทาง WeChat แล้วส่งรหัสเข้าห้องมาให้',rv:['anlige']}
   ]},
  {d:'2026-12-06',city:'cd',title:'เที่ยวในเมืองเฉิงตู',sub:'แพนด้า · วัดเหวินซู · ตรอกกว้างแคบ · ไท่กู่หลี่',
   stops:[
@@ -542,7 +549,7 @@ const DAYS=[
   ],
   notes:[
    {h:'หนาวกว่าในเมืองมาก',x:'ในอุทยานอยู่บนภูเขาสูง อุณหภูมิติดลบได้ ใส่เสื้อกันหนาวตัวหนา ถุงมือ หมวก รองเท้ากันลื่น · ถ้าเด็กเวียนหัว หายใจไม่อิ่ม ให้พักและอย่าวิ่ง'},
-   {h:'ค่าเข้า + รถในอุทยาน',x:'รีวิวที่เซฟไว้จ่าย 1,922.02 บาท สำหรับ 2 คน (ตกคนละ 961 บาท) · พกพาสปอร์ตทั้ง 3 เล่ม'}
+   {h:'ค่าเข้า + รถในอุทยาน',x:'รีวิวที่เซฟไว้จ่าย 1,922.02 บาท สำหรับ 2 คน (ตกคนละ 961 บาท) · พกพาสปอร์ตทั้ง 3 เล่ม',rv:['cn8d','cdsum']}
   ]},
  {d:'2026-12-08',city:'cq',title:'ย้ายไปฉงชิ่ง',sub:'รถไฟความเร็วสูง · คืนแรกที่หงหยาต้ง',
   stops:[
@@ -589,7 +596,7 @@ const DAYS=[
   ],
   notes:[
    {h:'ตั๋วพระราชวังต้องห้ามจองแล้ว',x:'ตั๋วผูกกับพาสปอร์ตที่ใช้จอง ตอนตรวจตั๋วให้ยื่นพาสปอร์ตตัวจริง · อีเมลยืนยันให้แสดงที่ประตูอู่เหมิน (午门) ประตูทิศใต้ · ตั๋วนักเรียน 2 ใบ ควรพกบัตรนักเรียนของเด็กไปด้วยเผื่อถูกขอดู (แนะนำทั่วไป ไม่ได้มาจากอีเมล)'},
-   {h:'ถ้าจองตั๋ววังไม่ทัน',x:'ไปหอฟ้าเทียนถาน (天坛) แทน อยู่ใกล้ที่พัก ไม่ต้องจองล่วงหน้า'}
+   {h:'รีวิวพระราชวังต้องห้ามที่เซฟไว้',x:'ทางเข้า จุดตรวจ และค่าเข้า',rv:['bjgate','bjgate2','tk_gg','tk_fee']}
   ]}
 ];
 
@@ -607,7 +614,7 @@ const LEGS=[
       'ใช้เวลาราว 1 ชั่วโมงครึ่ง · รถจอดตรงข้ามตึก IFS (成都IFS) แล้วเดินไปที่พัก',
       'ขากลับสนามบิน ขึ้นรถที่ป้ายตึก IFS ใต้แพนด้าปีนตึก ซื้อตั๋ววิธีเดียวกัน · Terminal 1 คือป้ายแรกที่ถึงสนามบิน',
       'ลงป้ายแล้วเดินต่อหรือเรียกรถสั้น ๆ ไปที่พัก · ถึงแล้วกดลิฟต์ขึ้นชั้น 2 ไปที่ reception'],
-     zh:['bus','hotelCD']},
+     zh:['bus','hotelCD'],rv:['anlige','cdsum']},
     {name:'สำรอง: DiDi หรือแท็กซี่ (ถ้ารอรถบัสนานเกินไป)',time:'ราว 1 ชั่วโมง (สนามบินอยู่นอกเมืองมาก)',steps:[
      'ออกจากโถงขาเข้า เดินตามป้ายจุดขึ้นรถเรียกผ่านแอป หรือคิวแท็กซี่ (ชื่อจีนด้านล่าง)',
      'เปิด DiDi หรือ DiDi ในแอป Alipay แล้ววางชื่อจีนของที่พักเป็นปลายทาง',
@@ -629,7 +636,7 @@ const LEGS=[
   ]},
  {id:'L3',d:'2026-12-08',city:'cq',h:'ที่พัก Anlige → สถานีเฉิงตูตะวันออก → รถไฟไปฉงชิ่ง',when:'อ. 8 ธ.ค. ออกจากที่พักราว 11:00 · รถไฟออก 12:50',from:'hotelCD',to:'cdE',
   opts:[
-   {name:'Metro สาย 2',rec:1,time:'ราว 20 นาที ไม่ต้องต่อสาย',steps:[
+   {name:'Metro สาย 2',rec:1,rv:['anlige'],time:'ราว 20 นาที ไม่ต้องต่อสาย',steps:[
      'เดินไปสถานี Metro ชุนซีลู่ · จากรีวิวที่เซฟไว้ ทางออก E1 มีบันไดเลื่อน ทางออก E2 เป็นทางเดิน และสองทางออกนี้ใกล้ที่พักที่สุด',
      'ขึ้นสาย 2 ฝั่งที่ไปทาง 龙泉驿 ลงสถานีใต้สถานีรถไฟเฉิงตูตะวันออก',
      'เดินตามป้ายขึ้นไปที่อาคารสถานีรถไฟได้เลย'],
@@ -670,7 +677,7 @@ const LEGS=[
   ]},
  {id:'L6',d:'2026-12-10',city:'bj',h:'สนามบินต้าซิง → ที่พัก Renren (เฉียนเหมิน)',when:'พฤ. 10 ธ.ค. ลงเครื่อง 18:30',from:'pkx',to:'hotelBJ',
   opts:[
-   {name:'รถไฟฟ้าสนามบิน + DiDi',rec:1,time:'รวมราว 1–1.25 ชั่วโมง',steps:[
+   {name:'รถไฟฟ้าสนามบิน + DiDi',rec:1,rv:['tk_move'],time:'รวมราว 1–1.25 ชั่วโมง',steps:[
      'รับกระเป๋าก่อน (Trip.com ระบุว่าต้องรับกระเป๋าออกมาเอง)',
      'เดินตามป้ายรถไฟฟ้าสนามบินต้าซิง ซื้อตั๋วที่ตู้หรือเคาน์เตอร์ · รีวิวที่เซฟไว้จ่ายค่า Metro เข้าเมือง 35 หยวน',
      'นั่งไปสถานีเฉ่าเฉียว ราว 20 นาที',
@@ -681,7 +688,7 @@ const LEGS=[
   ]},
  {id:'L7',d:'2026-12-11',city:'bj',h:'ที่พัก → พระราชวังต้องห้าม → หวังฝูจิ่ง',when:'ศ. 11 ธ.ค. ออกราว 08:00',from:'hotelBJ',to:'wumen',
   opts:[
-   {name:'DiDi ไปจุดตรวจตงหัวเหมิน',rec:1,time:'ราว 10–15 นาที',steps:[
+   {name:'DiDi ไปจุดตรวจตงหัวเหมิน',rec:1,rv:['bjgate','bjgate2'],time:'ราว 10–15 นาที',steps:[
      'พกพาสปอร์ตตัวจริงทั้ง 3 เล่ม ใช้แทนตั๋วเข้าวัง',
      'จากโพสต์ที่เซฟไว้: เข้าทางประตูตงหัวเหมิน จุดตรวจใช้เวลาไม่นาน แล้วเดินเลาะมาเข้าทางเดียวกันที่ประตูอู่เหมิน ส่วนทางเทียนอันเหมินจุดตรวจเข้มและใช้เวลานาน',
      'ถ้านั่ง Metro: ลงสถานีจินอวี่หูท่ง ทางออก C แล้วเดินมาที่ตงหัวเหมิน',
@@ -716,7 +723,7 @@ const DOCS=[
 const CHECK=[
  ['พาสปอร์ตทั้ง 3 เล่ม','ใช้ทุกที่ ทั้งรถไฟ สถานที่ท่องเที่ยว เช็กอิน'],
  ['เพิ่มหน้านี้ไปที่หน้าจอโฮมของ iPhone','เปิดใน Safari → ปุ่มแชร์ → เพิ่มไปยังหน้าจอโฮม แล้วไล่ดูทุกวันหนึ่งรอบตอนยังอยู่ไทย ภาพจะเก็บไว้ในเครื่อง เปิดได้แม้เน็ตหลุด'],
- ['eSIM สำหรับจีน','รีวิวที่เซฟไว้ใช้ Vacay เน็ตไม่จำกัด รวมประกันเดินทาง 539 บาท · อีกภาพเป็น eSIM 5G จีนแผ่นดินใหญ่ที่ระบุว่ารองรับ Google Maps / ChatGPT (ราคาโปรในภาพเริ่มต้น ฿2.97 ต่อวัน)'],
+ ['eSIM สำหรับจีน','รีวิวที่เซฟไว้ใช้ Vacay เน็ตไม่จำกัด รวมประกันเดินทาง 539 บาท · อีกภาพเป็น eSIM 5G จีนแผ่นดินใหญ่ที่ระบุว่ารองรับ Google Maps / ChatGPT (ราคาโปรในภาพเริ่มต้น ฿2.97 ต่อวัน)',['tk_esim','esim5g']],
  ['ผูกบัตรเครดิตกับ Alipay และ WeChat Pay','ลองจ่ายในไทยให้ผ่านก่อน 1 ครั้ง · DiDi เรียกผ่าน Alipay ได้'],
  ['แลกเงินสดหยวน','ไว้จ่ายร้านเล็กที่ไม่รับสแกน และค่าใช้จ่ายที่ปี้เผิงโกว'],
  ['พาวเวอร์แบงก์ต้องมีเครื่องหมาย 3C','ไฟลต์ในประเทศจีน (10 ธ.ค.) ยึดพาวเวอร์แบงก์ที่ไม่มีเครื่องหมายนี้ · ใส่กระเป๋าถือเท่านั้น ห้ามโหลด'],
@@ -777,6 +784,42 @@ function renderDays(){
 }
 const TAG={ok:'<span class="tag ok">จองแล้ว</span>',no:'<span class="tag no">ยังไม่เห็นใบจอง</span>'};
 
+/* ===== ภาพรีวิวที่เซฟไว้ (site/rv/) — c: เมือง ===== */
+const RV={
+ cdsum:{c:'cd',t:'สรุปทริปเฉิงตู 19–23 พ.ย. (อินโฟกราฟิกที่เซฟไว้)'},
+ anlige:{c:'cd',t:'รีวิวที่พัก Anlige: Metro ทางออก E1/E2 · ลิฟต์ชั้น 2 · เช็กอินดึกผ่าน WeChat'},
+ anlan:{c:'cd',t:'รีวิวที่พักย่านไท่กู่หลี่ + ร้านของฝากสีแดงหน้าอพาร์ตเมนต์'},
+ snack:{c:'cd',t:'ภาพขนม/ของฝากที่ซื้อจากจีน'},
+ cn8d:{c:'cd',t:'สรุปทริปจีน 8 วัน 7 คืน + ค่าใช้จ่ายรายการ (รวมค่าปี้เผิงโกว)'},
+ cqplan:{c:'cq',t:'แพลนเที่ยวฉงชิ่ง 16–19 พ.ย. + ของกินที่ต้องลอง + ทิป'},
+ bjgate:{c:'bj',t:'คอมเมนต์กลุ่มเที่ยวปักกิ่ง: เข้าวังทางตงหัวเหมิน จุดตรวจเร็วกว่า'},
+ bjgate2:{c:'bj',t:'คอมเมนต์ TikTok: เข้าพระราชวังต้องห้ามทางไหน'},
+ bjstraw:{c:'bj',t:'คอมเมนต์กลุ่ม: สตรอว์เบอร์รี "นมข้น" หน้าหนาว + เป็ด Siji Minfu'},
+ bjyog:{c:'bj',t:'โพสต์โยเกิร์ตปักกิ่ง "อร่อยหมดทุกอัน"'},
+ bjhalf:{c:'bj',t:'แผนเที่ยวปักกิ่งครึ่งวันตอนต่อเครื่อง (คอมเมนต์กลุ่ม)'},
+ tk_wfj:{c:'bj',t:'TikTok therjame: ถนนหวังฝูจิ่ง'},
+ tk_gg:{c:'bj',t:'TikTok therjame: พระราชวังต้องห้าม'},
+ tk_smf:{c:'bj',t:'TikTok therjame: Siji Minfu (Peking Chamber) สาขาหวังฝูจิ่ง'},
+ tk_hlh:{c:'bj',t:'TikTok therjame: Huoluhuo (ซีตาน)'},
+ tk_ncx:{c:'bj',t:'TikTok therjame: Nan Cheng Xiang (สถานีตงซื่อ)'},
+ tk_lta:{c:'bj',t:'TikTok therjame: Long Time Ago (ไม้เสียบย่าง)'},
+ tk_bao:{c:'bj',t:'TikTok therjame: Bao Pastry'},
+ tk_food:{c:'bj',t:'TikTok therjame: ค่าร้านอาหารแต่ละร้าน'},
+ tk_fee:{c:'bj',t:'TikTok therjame: ค่าเข้าสถานที่ + เรตเงิน (300 หยวน = 1,350 บาท)'},
+ tk_move:{c:'bj',t:'TikTok therjame: ค่าเดินทาง (Metro เข้าเมือง 35 หยวน · DiDi ไปสนามบิน 58)'},
+ tk_esim:{c:'bj',t:'TikTok therjame: eSIM Vacay เน็ตไม่จำกัด รวมประกัน 539 บาท'},
+ esim5g:{c:'bj',t:'eSIM 5G จีนแผ่นดินใหญ่ รองรับ Google Maps / ChatGPT'},
+ apps:{c:'cd',t:'แอปที่ควรลงก่อนไปจีน'}
+};
+function rvB(keys){return (keys||[]).filter(k=>RV[k]).map((k,i)=>`<button type="button" class="am rvb" data-rv="${k}">🖼 ภาพรีวิว${keys.length>1?' '+(i+1):''}</button>`).join('')}
+function openRv(k){const r=RV[k];if(!r)return;let o=document.getElementById('rvBox');
+  if(!o){o=document.createElement('div');o.id='rvBox';o.onclick=e=>{if(e.target===o||e.target.classList.contains('x'))o.classList.remove('on')};document.body.appendChild(o)}
+  o.innerHTML=`<div class="rvin"><div class="rvh"><span>${esc(r.t)}</span><button class="x">ปิด</button></div><img src="rv/${k}.jpg" alt=""></div>`;o.classList.add('on')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(b){e.preventDefault();openRv(b.dataset.rv)}});
+function rvGallery(){const g={cd:'เฉิงตู',cq:'ฉงชิ่ง',bj:'ปักกิ่ง'};
+  return `<h3 class="rvg-h" id="rvgal">🖼 ภาพรีวิวที่เซฟไว้ (${Object.keys(RV).length} ภาพ)</h3><p class="amnote">ภาพที่ลักขณาเซฟไว้ใน Drive ของทริป ใช้ตามเช็กว่าข้อมูลในเว็บมาจากไหน · แตะเพื่อดูภาพเต็ม</p>`+
+  Object.entries(g).map(([c,n])=>`<h4 class="rvg-c">${n}</h4><div class="rvg">${Object.entries(RV).filter(([,r])=>r.c===c).map(([k,r])=>`<button type="button" data-rv="${k}"><img loading="lazy" src="rv/${k}.jpg" alt=""><span>${esc(r.t)}</span></button>`).join('')}</div>`).join('')}
+
 /* ===== ของกิน + ที่ต้องไป (แนะนำ) — เรียงตาม DAYS ===== */
 const EAT=[
  [], // 5 ธ.ค. ถึงดึก
@@ -784,50 +827,50 @@ const EAT=[
   {k:'e_lcs',i:'🍜',th:'เกี๊ยวน้ำมันพริก หลงเชาโส่ว',zh:'龙抄手（春熙路）',cy:'成都',en:'Long Chao Shou, Chunxi Road, Chengdu',x:'ร้านเกี๊ยวเก่าแก่ย่านชุนซีลู่ ใกล้ที่พัก · มีแบบไม่เผ็ดให้เด็ก (清汤)',src:'gen'},
   {k:'e_ddm',i:'🍜',th:'บะหมี่ตันตัน · เกี๊ยวจง',zh:'担担面 钟水饺',cy:'成都',en:'Dan Dan Noodles Chengdu',x:'ของกินขึ้นชื่อเฉิงตู หาได้แถวตรอกกว้างแคบและชุนซีลู่',src:'gen'},
   {k:'e_bf',i:'🍧',th:'ปิงเฟิ่น ของหวานเย็น',zh:'冰粉',cy:'成都',en:'Bingfen dessert Chengdu',x:'วุ้นใสราดน้ำตาลทรายแดง ไม่เผ็ด เด็กกินได้',src:'gen'},
-  {k:'e_ifs',i:'🍽',th:'กินข้าวแถวตึก IFS / ไท่กู่หลี่',zh:'成都国际金融中心',cy:'成都',en:'Chengdu IFS',x:'รีวิวที่เซฟไว้กินข้าวแถวนี้ มีร้านให้เลือกเยอะ เดินจากที่พักได้',src:'rv',r:'สรุปทริปเฉิงตู'},
-  {k:'e_asq',i:'🌉',th:'สะพานอันชุ่น ยามค่ำ',zh:'安顺廊桥',cy:'成都',en:'Anshun Bridge, Chengdu',x:'สะพานมีหลังคาริมแม่น้ำ เปิดไฟสวยตอนค่ำ',src:'rv',r:'สรุปทริปเฉิงตู'},
-  {k:'e_skp',i:'🛍',th:'Chengdu SKP / สวนเพี่ยวไต้',zh:'成都SKP',cy:'成都',en:'Chengdu SKP',x:'ห้างหรู มีสวนลอยฟ้า (飘带花园) · รีวิวแวะช่วงเย็น',src:'rv',r:'สรุปทริปเฉิงตู'},
-  {k:'e_tfst',i:'🏙',th:'ตึกแฝดเทียนฝู่',zh:'天府双塔',cy:'成都',en:'Tianfu Twin Towers, Chengdu',x:'รีวิวแวะถ่ายรูปตอนค่ำ ก่อนไปสะพานอันชุ่น',src:'rv',r:'สรุปทริปเฉิงตู'},
-  {k:'e_fq',i:'🏮',th:'ตลาดกลางคืนฟู่ฉิน',zh:'抚琴夜市',cy:'成都',en:'Fuqin Night Market, Chengdu',x:'ตลาดของกินยามค่ำ ถ้ายังมีแรงหลังไท่กู่หลี่ (นั่ง DiDi)',src:'rv',r:'สรุปทริปเฉิงตู'}
+  {k:'e_ifs',rv:['cdsum'],i:'🍽',th:'กินข้าวแถวตึก IFS / ไท่กู่หลี่',zh:'成都国际金融中心',cy:'成都',en:'Chengdu IFS',x:'รีวิวที่เซฟไว้กินข้าวแถวนี้ มีร้านให้เลือกเยอะ เดินจากที่พักได้',src:'rv',r:'สรุปทริปเฉิงตู'},
+  {k:'e_asq',rv:['cdsum'],i:'🌉',th:'สะพานอันชุ่น ยามค่ำ',zh:'安顺廊桥',cy:'成都',en:'Anshun Bridge, Chengdu',x:'สะพานมีหลังคาริมแม่น้ำ เปิดไฟสวยตอนค่ำ',src:'rv',r:'สรุปทริปเฉิงตู'},
+  {k:'e_skp',rv:['cdsum'],i:'🛍',th:'Chengdu SKP / สวนเพี่ยวไต้',zh:'成都SKP',cy:'成都',en:'Chengdu SKP',x:'ห้างหรู มีสวนลอยฟ้า (飘带花园) · รีวิวแวะช่วงเย็น',src:'rv',r:'สรุปทริปเฉิงตู'},
+  {k:'e_tfst',rv:['cdsum'],i:'🏙',th:'ตึกแฝดเทียนฝู่',zh:'天府双塔',cy:'成都',en:'Tianfu Twin Towers, Chengdu',x:'รีวิวแวะถ่ายรูปตอนค่ำ ก่อนไปสะพานอันชุ่น',src:'rv',r:'สรุปทริปเฉิงตู'},
+  {k:'e_fq',rv:['cdsum'],i:'🏮',th:'ตลาดกลางคืนฟู่ฉิน',zh:'抚琴夜市',cy:'成都',en:'Fuqin Night Market, Chengdu',x:'ตลาดของกินยามค่ำ ถ้ายังมีแรงหลังไท่กู่หลี่ (นั่ง DiDi)',src:'rv',r:'สรุปทริปเฉิงตู'}
  ],
  [ // 7 ธ.ค. ปี้เผิงโกว
   {k:'e_snack',i:'🥪',th:'เตรียมเสบียงขึ้นเขา',zh:'便利店',cy:'成都',en:'convenience store near Chunxi Road Chengdu',x:'ซื้อขนมปัง น้ำ ของกินเล่นจากร้านสะดวกซื้อตั้งแต่คืนก่อน · ในอุทยานร้านน้อยและแพง',src:'gen'}
  ],
  [ // 8 ธ.ค. เฉิงตู → ฉงชิ่ง
-  {k:'e_gift',i:'🎁',th:'ซื้อของฝากย่านไท่กู่หลี่ / ชุนซีลู่',zh:'春熙路',cy:'成都',en:'Chunxi Road, Chengdu',x:'รีวิวที่เซฟไว้ซื้อของฝากย่านนี้ก่อนออกเดินทาง · ระหว่างทางเข้าที่พักมีร้าน Holiland / Taotao',src:'rv',r:'สรุปทริปเฉิงตู + รีวิวที่พัก Anlige'},
-  {k:'e_hg',i:'🍲',th:'หม้อไฟฉงชิ่ง',zh:'重庆火锅',cy:'重庆',en:'Chongqing hotpot Hongyadong',x:'ของต้องลองอันดับแรกของฉงชิ่ง · สั่งหม้อแยกน้ำใส (鸳鸯锅) ให้เด็ก · เผ็ดน้อย 微辣 · ทิปจากรีวิว: ถ้าไม่กินเนื้อวัว บอกร้านว่า 不要牛肉',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
-  {k:'e_qsm',i:'🌉',th:'วิวหงหยาต้งจากสะพานเชียนซือเหมิน',zh:'千厮门大桥',cy:'重庆',en:'Qiansimen Bridge, Chongqing',x:'จุดถ่ายรูปหงหยาต้งเปิดไฟทั้งตึก เดินขึ้นสะพานจากหน้าที่พัก',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'},
-  {k:'e_hll',i:'🍰',th:'ของฝาก Holiland ชีสเค้กครึ่งสุก',zh:'好利来 半熟芝士',cy:'成都',en:'Holiland, Chunxi Road, Chengdu',x:'มีในภาพของฝากที่เซฟไว้ (กล่องสีเหลือง) · ร้านอยู่ระหว่างทางเข้าที่พัก',src:'rv',r:'ภาพของฝาก + รีวิวที่พัก Anlige'},
-  {k:'e_bayi',i:'🍢',th:'ถนนของกินปาอี้',zh:'八一好吃街',cy:'重庆',en:'Bayi Food Street, Chongqing',x:'ถนนของกินย่านเจี่ยฟางเปย ใกล้ที่พัก',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'}
+  {k:'e_gift',rv:['cdsum', 'anlige'],i:'🎁',th:'ซื้อของฝากย่านไท่กู่หลี่ / ชุนซีลู่',zh:'春熙路',cy:'成都',en:'Chunxi Road, Chengdu',x:'รีวิวที่เซฟไว้ซื้อของฝากย่านนี้ก่อนออกเดินทาง · ระหว่างทางเข้าที่พักมีร้าน Holiland / Taotao',src:'rv',r:'สรุปทริปเฉิงตู + รีวิวที่พัก Anlige'},
+  {k:'e_hg',rv:['cqplan'],i:'🍲',th:'หม้อไฟฉงชิ่ง',zh:'重庆火锅',cy:'重庆',en:'Chongqing hotpot Hongyadong',x:'ของต้องลองอันดับแรกของฉงชิ่ง · สั่งหม้อแยกน้ำใส (鸳鸯锅) ให้เด็ก · เผ็ดน้อย 微辣 · ทิปจากรีวิว: ถ้าไม่กินเนื้อวัว บอกร้านว่า 不要牛肉',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
+  {k:'e_qsm',rv:['cqplan'],i:'🌉',th:'วิวหงหยาต้งจากสะพานเชียนซือเหมิน',zh:'千厮门大桥',cy:'重庆',en:'Qiansimen Bridge, Chongqing',x:'จุดถ่ายรูปหงหยาต้งเปิดไฟทั้งตึก เดินขึ้นสะพานจากหน้าที่พัก',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'},
+  {k:'e_hll',rv:['snack', 'anlige'],i:'🍰',th:'ของฝาก Holiland ชีสเค้กครึ่งสุก',zh:'好利来 半熟芝士',cy:'成都',en:'Holiland, Chunxi Road, Chengdu',x:'มีในภาพของฝากที่เซฟไว้ (กล่องสีเหลือง) · ร้านอยู่ระหว่างทางเข้าที่พัก',src:'rv',r:'ภาพของฝาก + รีวิวที่พัก Anlige'},
+  {k:'e_bayi',rv:['cqplan'],i:'🍢',th:'ถนนของกินปาอี้',zh:'八一好吃街',cy:'重庆',en:'Bayi Food Street, Chongqing',x:'ถนนของกินย่านเจี่ยฟางเปย ใกล้ที่พัก',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'}
  ],
  [ // 9 ธ.ค. ฉงชิ่ง
-  {k:'e_xm',i:'🍜',th:'บะหมี่ฉงชิ่ง (มื้อเช้า)',zh:'重庆小面',cy:'重庆',en:'Chongqing noodles',x:'มื้อเช้าแบบคนท้องถิ่น · บอกร้านว่าไม่เผ็ด 不辣',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
-  {k:'e_lzj',i:'🍗',th:'ไก่ผัดพริกแห้ง',zh:'重庆辣子鸡',cy:'重庆',en:'Chongqing spicy chicken',x:'เผ็ดมาก เหมาะกับผู้ใหญ่',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
-  {k:'e_hyc',i:'🥟',th:'เกี๊ยวน้ำมันพริก',zh:'红油抄手',cy:'重庆',en:'Hongyou Chaoshou Chongqing',x:'',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
-  {k:'e_mpdf',i:'🍲',th:'เต้าหู้หม่าล่า',zh:'麻辣豆腐',cy:'重庆',en:'Mala tofu Chongqing',x:'',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
-  {k:'e_tybb',i:'🍡',th:'ขนมแป้งข้าวเหนียวทอดน้ำตาล',zh:'糖油粑粑',cy:'重庆',en:'Tangyou Baba Chongqing',x:'หวาน ไม่เผ็ด เด็กชอบ',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
-  {k:'e_kxl',i:'📸',th:'ขุยซิงโหลว มุมถ่ายเมือง 8 มิติ',zh:'魁星楼',cy:'重庆',en:'Kuixing Building, Chongqing',x:'ตึกที่ชั้นบนสุดเป็นลานถนน มองเหมือนอยู่ชั้นล่าง · ใกล้เจี่ยฟางเปย',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'},
-  {k:'e_18t',i:'📍',th:'บันไดสือปาที (18 ขั้นเก่า)',zh:'十八梯',cy:'重庆',en:'Shibati, Chongqing',x:'ย่านเมืองเก่าบันไดและตรอกโบราณ',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'},
-  {k:'e_xhl',i:'📍',th:'ย่านเซี่ยฮ่าวหลี่',zh:'下浩里',cy:'重庆',en:'Xiahaoli, Chongqing',x:'ย่านเก่าใกล้หลงเหมินฮ่าว คาเฟ่และมุมถ่ายรูป · ต่อจากกระเช้าได้',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'},
-  {k:'e_jcm',i:'🏮',th:'ตลาดกลางคืนเจี่ยวฉ่างโข่ว',zh:'较场口夜市',cy:'重庆',en:'Jiaochangkou Night Market, Chongqing',x:'ตลาดของกินยามค่ำ',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'}
+  {k:'e_xm',rv:['cqplan'],i:'🍜',th:'บะหมี่ฉงชิ่ง (มื้อเช้า)',zh:'重庆小面',cy:'重庆',en:'Chongqing noodles',x:'มื้อเช้าแบบคนท้องถิ่น · บอกร้านว่าไม่เผ็ด 不辣',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
+  {k:'e_lzj',rv:['cqplan'],i:'🍗',th:'ไก่ผัดพริกแห้ง',zh:'重庆辣子鸡',cy:'重庆',en:'Chongqing spicy chicken',x:'เผ็ดมาก เหมาะกับผู้ใหญ่',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
+  {k:'e_hyc',rv:['cqplan'],i:'🥟',th:'เกี๊ยวน้ำมันพริก',zh:'红油抄手',cy:'重庆',en:'Hongyou Chaoshou Chongqing',x:'',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
+  {k:'e_mpdf',rv:['cqplan'],i:'🍲',th:'เต้าหู้หม่าล่า',zh:'麻辣豆腐',cy:'重庆',en:'Mala tofu Chongqing',x:'',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
+  {k:'e_tybb',rv:['cqplan'],i:'🍡',th:'ขนมแป้งข้าวเหนียวทอดน้ำตาล',zh:'糖油粑粑',cy:'重庆',en:'Tangyou Baba Chongqing',x:'หวาน ไม่เผ็ด เด็กชอบ',src:'rv',r:'แพลนเที่ยวฉงชิ่ง: ของกินที่ต้องลอง'},
+  {k:'e_kxl',rv:['cqplan'],i:'📸',th:'ขุยซิงโหลว มุมถ่ายเมือง 8 มิติ',zh:'魁星楼',cy:'重庆',en:'Kuixing Building, Chongqing',x:'ตึกที่ชั้นบนสุดเป็นลานถนน มองเหมือนอยู่ชั้นล่าง · ใกล้เจี่ยฟางเปย',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'},
+  {k:'e_18t',rv:['cqplan'],i:'📍',th:'บันไดสือปาที (18 ขั้นเก่า)',zh:'十八梯',cy:'重庆',en:'Shibati, Chongqing',x:'ย่านเมืองเก่าบันไดและตรอกโบราณ',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'},
+  {k:'e_xhl',rv:['cqplan'],i:'📍',th:'ย่านเซี่ยฮ่าวหลี่',zh:'下浩里',cy:'重庆',en:'Xiahaoli, Chongqing',x:'ย่านเก่าใกล้หลงเหมินฮ่าว คาเฟ่และมุมถ่ายรูป · ต่อจากกระเช้าได้',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'},
+  {k:'e_jcm',rv:['cqplan'],i:'🏮',th:'ตลาดกลางคืนเจี่ยวฉ่างโข่ว',zh:'较场口夜市',cy:'重庆',en:'Jiaochangkou Night Market, Chongqing',x:'ตลาดของกินยามค่ำ',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'}
  ],
  [ // 10 ธ.ค. ฉงชิ่ง → ปักกิ่ง
-  {k:'e_lhs',i:'📍',th:'วัดหลัวฮั่น',zh:'罗汉寺',cy:'重庆',en:'Luohan Temple, Chongqing',x:'วัดเก่ากลางเมือง เดินจากที่พักได้',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'}
+  {k:'e_lhs',rv:['cqplan'],i:'📍',th:'วัดหลัวฮั่น',zh:'罗汉寺',cy:'重庆',en:'Luohan Temple, Chongqing',x:'วัดเก่ากลางเมือง เดินจากที่พักได้',src:'rv',r:'แพลนเที่ยวฉงชิ่ง'}
  ],
  [ // 11 ธ.ค. ปักกิ่ง
-  {k:'e_smfw',i:'🦆',th:'เป็ดปักกิ่ง ซื่อจี้หมินฝู สาขาหวังฝูจิ่ง',zh:'四季民福烤鸭店 王府井',cy:'北京',en:'Siji Minfu Peking Chamber Wangfujing',x:'รีวิวจ่ายราว 175 หยวน · เหมาะเป็นมื้อกลางวันหลังออกจากวัง',src:'rv',r:'TikTok therjame'},
-  {k:'e_jdx',i:'🥟',th:'ติ่มซำ จินติ่งเซวียน',zh:'金鼎轩',cy:'北京',en:'Jin Ding Xuan, Beijing',x:'รีวิวจ่ายราว 73 หยวน',src:'rv',r:'TikTok therjame'},
-  {k:'e_ncx',i:'🍚',th:'หนานเฉิงเซียง (ร้านอาหารจานด่วน)',zh:'南城香',cy:'北京',en:'Nan Cheng Xiang, Dongsi, Beijing',x:'ร้านกันเองราคาไม่แพง รีวิวไปสาขาสถานีตงซื่อ',src:'rv',r:'TikTok therjame'},
-  {k:'e_lta',i:'🍢',th:'เนื้อแกะเสียบไม้ Long Time Ago',zh:'很久以前羊肉串',cy:'北京',en:'Long Time Ago skewers Beijing',x:'รีวิวจ่ายราว 35 หยวน',src:'rv',r:'TikTok therjame'},
-  {k:'e_bsf',i:'🥐',th:'ขนมหมูหยอง เป่าซือฟู่',zh:'鲍师傅糕点',cy:'北京',en:'Bao Shi Fu Pastry, Beijing',x:'ซื้อกลับเป็นของฝากได้',src:'rv',r:'TikTok therjame'},
-  {k:'e_yog',i:'🥛',th:'โยเกิร์ตปักกิ่ง',zh:'老北京酸奶',cy:'北京',en:'Beijing yogurt',x:'คนในกลุ่มแนะนำว่าอร่อยทุกยี่ห้อ หาได้ตามร้านสะดวกซื้อ',src:'rv',r:'คอมเมนต์ในกลุ่มเที่ยวปักกิ่ง'},
-  {k:'e_cm',i:'🍓',th:'สตรอว์เบอร์รีหน้าหนาว "นมข้น"',zh:'草莓 奶油',cy:'北京',en:'strawberry fruit shop Beijing',x:'คนในกลุ่มบอกว่าฤดูหนาวมีขายตามรถเข็น แผงผลไม้ และซูเปอร์มาร์เก็ต',src:'rv',r:'คอมเมนต์ในกลุ่มเที่ยวปักกิ่ง'}
+  {k:'e_smfw',rv:['tk_smf', 'tk_food', 'bjstraw'],i:'🦆',th:'เป็ดปักกิ่ง ซื่อจี้หมินฝู สาขาหวังฝูจิ่ง',zh:'四季民福烤鸭店 王府井',cy:'北京',en:'Siji Minfu Peking Chamber Wangfujing',x:'รีวิวจ่ายราว 175 หยวน · เหมาะเป็นมื้อกลางวันหลังออกจากวัง',src:'rv',r:'TikTok therjame'},
+  {k:'e_jdx',rv:['tk_food'],i:'🥟',th:'ติ่มซำ จินติ่งเซวียน',zh:'金鼎轩',cy:'北京',en:'Jin Ding Xuan, Beijing',x:'รีวิวจ่ายราว 73 หยวน',src:'rv',r:'TikTok therjame'},
+  {k:'e_ncx',rv:['tk_ncx'],i:'🍚',th:'หนานเฉิงเซียง (ร้านอาหารจานด่วน)',zh:'南城香',cy:'北京',en:'Nan Cheng Xiang, Dongsi, Beijing',x:'ร้านกันเองราคาไม่แพง รีวิวไปสาขาสถานีตงซื่อ',src:'rv',r:'TikTok therjame'},
+  {k:'e_lta',rv:['tk_lta', 'tk_food'],i:'🍢',th:'เนื้อแกะเสียบไม้ Long Time Ago',zh:'很久以前羊肉串',cy:'北京',en:'Long Time Ago skewers Beijing',x:'รีวิวจ่ายราว 35 หยวน',src:'rv',r:'TikTok therjame'},
+  {k:'e_bsf',rv:['tk_bao'],i:'🥐',th:'ขนมหมูหยอง เป่าซือฟู่',zh:'鲍师傅糕点',cy:'北京',en:'Bao Shi Fu Pastry, Beijing',x:'ซื้อกลับเป็นของฝากได้',src:'rv',r:'TikTok therjame'},
+  {k:'e_yog',rv:['bjyog'],i:'🥛',th:'โยเกิร์ตปักกิ่ง',zh:'老北京酸奶',cy:'北京',en:'Beijing yogurt',x:'คนในกลุ่มแนะนำว่าอร่อยทุกยี่ห้อ หาได้ตามร้านสะดวกซื้อ',src:'rv',r:'คอมเมนต์ในกลุ่มเที่ยวปักกิ่ง'},
+  {k:'e_cm',rv:['bjstraw'],i:'🍓',th:'สตรอว์เบอร์รีหน้าหนาว "นมข้น"',zh:'草莓 奶油',cy:'北京',en:'strawberry fruit shop Beijing',x:'คนในกลุ่มบอกว่าฤดูหนาวมีขายตามรถเข็น แผงผลไม้ และซูเปอร์มาร์เก็ต',src:'rv',r:'คอมเมนต์ในกลุ่มเที่ยวปักกิ่ง'}
  ]
 ];
 EAT.flat().forEach(e=>{PLACE[e.k]={th:e.th,zh:e.zh,cy:e.cy};EN[e.k]=e.en});
 function eatHtml(list){if(!list||!list.length)return '';
   return `<h2>ของกิน & ที่ต้องไป</h2><ul class="eat">${list.map(e=>`<li><span class="ei">${e.i}</span><div class="eb"><b>${esc(e.th)}</b> <span class="z">${esc(e.zh)}</span>
-    ${e.x?`<div class="ex">${esc(e.x)}</div>`:''}<div class="er"><span class="src ${e.src}">${e.src==='rv'?'จากรีวิวที่เซฟไว้':'แนะนำทั่วไป'}</span>${amA(e.k)}${gA(e.k)}</div></div></li>`).join('')}</ul>
+    ${e.x?`<div class="ex">${esc(e.x)}</div>`:''}<div class="er"><span class="src ${e.src}">${e.src==='rv'?'จากรีวิวที่เซฟไว้':'แนะนำทั่วไป'}</span>${amA(e.k)}${gA(e.k)}${rvB(e.rv)}</div></div></li>`).join('')}</ul>
     <p class="amnote">"จากรีวิวที่เซฟไว้" = มาจากภาพรีวิวในโฟลเดอร์ Drive ของทริป · "แนะนำทั่วไป" = ของขึ้นชื่อทั่วไป ไม่ได้มาจากรีวิว · ราคาคือที่คนรีวิวจ่าย</p>`}
 
 const CITYTH={bkk:'กรุงเทพฯ',cd:'เฉิงตู',cq:'ฉงชิ่ง',bj:'ปักกิ่ง'};
@@ -850,7 +893,7 @@ function renderDay(){
   const used=[md.hero,...md.sights.map(k=>SIGHT[k].ph||k)];
   $('#day').innerHTML=`
   ${H?`<div class="hero"><img src="${H.f}" alt=""><span class="cap">ภาพ ${esc(H.cr)}</span></div>`:''}
-  ${(d.notes||[]).map(n=>`<div class="note ${n.red?'red':''}"><b>${esc(n.h)}</b><br>${esc(n.x)}</div>`).join('')}
+  ${(d.notes||[]).map(n=>`<div class="note ${n.red?'red':''}"><b>${esc(n.h)}</b><br>${esc(n.x)}${n.rv?`<div class="er">${rvB(n.rv)}</div>`:''}</div>`).join('')}
   <h2>เส้นทางวันนี้</h2>
   <div class="tl"><ul class="stops">${d.stops.map(s=>{const p=s.p&&PLACE[s.p];return `<li class="${s.key?'key':''}"><div class="t">${esc(s.t)}</div><div class="dot"></div><div class="w"><b>${esc(s.b)}</b>${s.s?`<div class="s">${esc(s.s)}</div>`:''}${p?`<button class="zhbtn" data-p="${s.p}">${esc(p.zh)}</button>${amA(s.p)}${gA(s.p)}`:''}${s.leg?`<div><button class="legbtn" data-leg="${s.leg}">🧭 วิธีเดินทางละเอียด</button></div>`:''}${s.tag?`<div class="tags">${TAG[s.tag]}</div>`:''}${s.doc?`<div><button class="docbtn" data-doc="${s.doc}">🎫 ${esc(DOCS.find(x=>x.id===s.doc).lb)}</button></div>`:''}</div></li>`}).join('')}</ul></div>
   ${d.alt?`<div class="alt"><b>ทางเลือก</b><br>${esc(d.alt)}</div>`:''}
@@ -899,7 +942,7 @@ function renderLegs(){
     <h4>${esc(L.h)}</h4><div class="when">${esc(L.when)}</div>
     <div class="ft">${L.need?TAG.no:''}</div>
     ${L.opts.map(o=>`<div class="opt ${o.rec?'rec':''}"><div class="on"><b>${esc(o.name)}</b><span>${esc(o.time||'')}</span></div>
-      <ol>${o.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+      <ol>${o.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${o.rv?`<div class="er">${rvB(o.rv)}</div>`:''}
       ${o.zh?`<div class="zhrow">${o.zh.map(k=>`<button class="zhbtn" data-p="${k}">${esc(PLACE[k].zh)}</button>`).join('')}</div>`:''}</div>`).join('')}
   </div>`).join('');
   bindZh($('#legs'));
@@ -915,13 +958,14 @@ function renderDocs(){
   $('#docidx').innerHTML=DOCS.map(x=>`<button data-doc="${x.id}" class="${x.need?'no':''}"><span>${esc(x.dd)}</span>${esc(x.lb)}</button>`).join('');
   $('#docidx').querySelectorAll('button').forEach(b=>b.onclick=()=>goDoc(b.dataset.doc));
   $('#docs').innerHTML=DOCS.map(x=>`<div class="doc" id="doc-${x.id}" style="--dc:${x.need?'var(--no)':CITY[x.city].c}"><h4>${esc(x.h)} ${x.need?TAG.no:''}</h4><div class="kv">${x.kv.map(([k,v])=>`<span>${esc(k)}</span><span>${esc(v).replace(/\n/g,'<br>')}</span>`).join('')}</div>${x.p?`<button class="zhbtn" data-p="${x.p}">${esc(PLACE[x.p].zh)}</button>`:''}${(FILES[x.id]||[]).map(([l,u])=>`<a class="filebtn" href="${u}" target="_blank" rel="noopener">📄 ${esc(l)}</a>`).join('')}</div>`).join('');
+  $('#docs').insertAdjacentHTML('beforeend',rvGallery());
   bindZh($('#docs'));
 }
 
 /* ================= หน้าเตรียมตัว ================= */
 function renderChecks(id,list,key){
   const done=store.get(key,{});
-  $(id).innerHTML=list.map(([h,s],i)=>`<li><input type="checkbox" id="${key}${i}" ${done[i]?'checked':''}><label for="${key}${i}">${esc(h)}${s?`<span class="s">${esc(s)}</span>`:''}</label></li>`).join('');
+  $(id).innerHTML=list.map(([h,s,rv],i)=>`<li><input type="checkbox" id="${key}${i}" ${done[i]?'checked':''}><label for="${key}${i}">${esc(h)}${s?`<span class="s">${esc(s)}</span>`:''}${rv?`<span class="er">${rvB(rv)}</span>`:''}</label></li>`).join('');
   $(id).querySelectorAll('input').forEach((c,i)=>c.onchange=()=>{const d=store.get(key,{});d[i]=c.checked;store.set(key,d)});
 }
 
