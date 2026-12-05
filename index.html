@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4ede1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="จีน 2026">
+<title>เฉิงตู · ฉงชิ่ง · ปักกิ่ง 5–11 ธ.ค. 2569</title>
+<style>
+/* แนวคิด "ตั๋วรถไฟ + ตราประทับ": แต่ละวันคือตั๋วหนึ่งใบ สีประจำเมืองเปลี่ยนตามวัน (--c)
+   ไม่โหลดฟอนต์จากภายนอกเลย เพราะในจีนเข้า Google ไม่ได้ — ใช้ฟอนต์ที่มีในเครื่อง iPhone */
+:root{--paper:#f4ede1;--card:#fffdf8;--ink:#231f1b;--ink2:#6b6257;--rule:#e2d8c8;--c:#a3192a;--warn:#8a5200;--warn-bg:#fff1d6;--ok:#2f7d4f;--no:#b3261e;
+  --zh:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Sukhumvit Set","Thonburi","IBM Plex Sans Thai","Leelawadee UI",system-ui,sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.page{display:none}.page.on{display:block}
+main,.wrap{padding:0 12px;max-width:640px;margin:0 auto}
+h2{font-size:18px;margin:22px 2px 10px;display:flex;align-items:center;gap:8px;line-height:1.3}
+h2::before{content:"";flex:0 0 6px;height:18px;background:var(--c);border-radius:2px}
+.muted{color:var(--ink2)}.small{font-size:13px}
+.zh{font-family:var(--zh)}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+
+/* หัวกระดาน */
+.board{padding:20px 16px 14px;text-align:center;background:var(--card);border-bottom:1px solid var(--rule)}
+.board .cities{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.board .cities span{font:700 clamp(30px,10vw,46px)/1.1 var(--zh);letter-spacing:.04em}
+.board .cities i{font-style:normal;color:var(--ink2);font-size:clamp(22px,7vw,32px);align-self:center}
+.board .th{font-weight:700;font-size:18px;margin-top:6px}
+.board .meta{color:var(--ink2);font-size:14px}
+.count{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;border-radius:99px;padding:3px 14px;font-size:14px;font-weight:700}
+
+.days{display:flex;gap:6px;overflow-x:auto;padding:12px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--paper)}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:99px;background:var(--card);border:1px solid var(--rule);font-size:13px;cursor:pointer;white-space:nowrap}
+.days button i{width:26px;height:26px;border-radius:50%;background:var(--dc);color:#fff;display:grid;place-items:center;font:700 12px/1 var(--zh);font-style:normal}
+.days button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.days button.today{box-shadow:0 0 0 2px var(--dc)}
+
+/* ตั๋วประจำวัน */
+.ticket{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.ticket .top{background:var(--c);color:#fff;padding:12px 16px 14px;position:relative}
+.ticket .top .d{font-size:13px;opacity:.9}
+.ticket .top h3{margin:2px 0 0;font-size:22px;line-height:1.25}
+.ticket .top .sub{font-size:14px;opacity:.92;margin-top:2px}
+.stamp{position:absolute;right:14px;top:12px;width:62px;height:62px;border:3px solid rgba(255,255,255,.85);border-radius:8px;display:grid;place-items:center;font:700 26px/1 var(--zh);color:#fff;transform:rotate(-8deg)}
+.perf{height:0;border-top:2px dashed var(--rule);margin:0 14px}
+.ticket .body{padding:6px 12px 12px}
+
+.stops{list-style:none;margin:0;padding:0}
+.stops li{display:grid;grid-template-columns:52px 18px 1fr;gap:6px}
+.stops .t{font-weight:700;font-size:14px;padding-top:3px;font-variant-numeric:tabular-nums}
+.stops .dot{position:relative}
+.stops .dot::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:3px;background:var(--rule)}
+.stops li:first-child .dot::before{top:12px}.stops li:last-child .dot::before{bottom:auto;height:12px}
+.stops .dot::after{content:"";position:absolute;left:2px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--c)}
+.stops li.key .dot::after{background:var(--c)}
+.stops .w{padding:2px 0 14px;min-width:0}
+.stops .w b{display:block;line-height:1.35}
+.stops .w .s{font-size:14px;color:var(--ink2);margin-top:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;border:1px solid}
+.tag.ok{color:var(--ok);border-color:var(--ok)}
+.tag.no{color:var(--no);border-color:var(--no);background:#fdeceb}
+.tag.ref{color:var(--ink2);border-color:var(--rule)}
+.zhbtn{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:2px 8px;font:15px/1.4 var(--zh);cursor:pointer;margin-top:6px;max-width:100%;text-align:left}
+.zhbtn::after{content:" ⤢";color:var(--ink2);font-size:12px}
+
+.note{margin-top:10px;background:var(--warn-bg);color:#5a3d00;border-radius:8px;padding:10px 12px;font-size:14px}
+.note b{color:#5a3d00}
+.note.red{background:#fdeceb;color:#7a1712}.note.red b{color:#7a1712}
+.alt{margin-top:10px;border:1px dashed var(--rule);border-radius:8px;padding:10px 12px;font-size:14px}
+
+/* เดินทาง */
+.leg{background:var(--card);border:1px solid var(--rule);border-top:6px solid var(--dc);border-radius:10px;padding:12px 14px;margin-bottom:12px;scroll-margin-top:12px}
+.leg h4{margin:0;font-size:17px;line-height:1.35}
+.leg .when{font-size:13px;color:var(--ink2);margin-top:2px}
+.leg .ft{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.opt{border-top:1px solid var(--rule);margin-top:10px;padding-top:10px}
+.opt .on{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.opt .on b{font-size:15px}
+.opt .on span{font-size:13px;color:var(--ink2);text-align:right}
+.opt.rec .on b::after{content:" แนะนำ";font-size:11px;font-weight:700;color:#fff;background:var(--ok);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.opt ol{margin:6px 0 0;padding-left:22px;font-size:14px}
+.opt ol li{margin:3px 0}
+.zhrow{display:flex;gap:6px;flex-wrap:wrap}
+.legbtn{display:inline-block;margin-top:6px;border:0;background:var(--c);color:#fff;border-radius:6px;padding:3px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.leg.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 4px var(--dc)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* เอกสาร */
+.doc{background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--dc,var(--c));border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.doc h4{margin:0;font-size:16px}
+.doc .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px;margin-top:6px}
+.doc .kv span:nth-child(odd){color:var(--ink2)}
+.doc .kv span{overflow-wrap:anywhere}
+
+/* เตรียมตัว */
+.check{list-style:none;margin:0;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--rule)}
+.check li:last-child{border-bottom:0}
+.check input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--ok)}
+.check label{flex:1}
+.check .s{display:block;font-size:13px;color:var(--ink2)}
+.wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wx div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px;text-align:center}
+.wx b{display:block;font:700 20px/1.2 var(--zh)}
+.wx span{font-size:13px;color:var(--ink2)}
+
+/* ค่าใช้จ่าย */
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sum div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.sum b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.sum span{font-size:13px;color:var(--ink2)}
+.exp{list-style:none;margin:0;padding:0}
+.exp li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.exp li.fixed{cursor:default;background:transparent}
+.exp .a{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.exp .m{font-size:13px;color:var(--ink2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:1px solid var(--rule);background:var(--card);border-radius:99px;padding:3px 12px;font-size:13px;cursor:pointer}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:11px 14px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--rule)}
+.btn.red{background:var(--no)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.f{display:block;font-size:13px;color:var(--ink2);margin:10px 0 3px}
+input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:#fff}
+.seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:9px 4px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--ink);color:#fff}
+
+.fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));border:0;border-radius:99px;background:var(--c);color:#fff;font-weight:700;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;display:none}
+body.money .fab{display:block}
+body.money #pg-money .wrap{padding-bottom:72px}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.tabs button{border:0;background:none;padding:8px 0 9px;font-size:12px;color:var(--ink2);cursor:pointer}
+nav.tabs button b{display:block;font-size:20px;line-height:1.2}
+nav.tabs button.on{color:var(--ink);font-weight:700}
+
+dialog{border:0;border-radius:14px;padding:16px;width:min(92vw,460px);background:var(--card)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 4px}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+#zhBig{font:700 clamp(28px,9vw,40px)/1.35 var(--zh);margin:10px 0;overflow-wrap:anywhere}
+#zhAddr{font:20px/1.5 var(--zh);overflow-wrap:anywhere}
+
+/* ===== แบบ A ป้ายสถานี: หัววัน + แถบราง + ภาพ + การ์ด + แผนที่จริง ===== */
+.sign{background:var(--card);text-align:center;padding:18px 16px 12px}
+.sign .dn{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--ink2);font-size:14px}
+.sign .dn i{font-style:normal;width:30px;height:30px;border:3px solid var(--c);border-radius:50%;display:grid;place-items:center;color:var(--ink);font-size:14px}
+.sign .hz{font:900 clamp(54px,17vw,72px)/1.1 var(--zh);letter-spacing:.1em;margin:4px 0 0}
+.sign .tt{font-size:21px;font-weight:800;line-height:1.3}
+.sign .sb{color:var(--ink2);font-size:14px}
+.sign .trip{font-size:12px;color:var(--ink2);margin-top:8px}
+.sign .count{margin-top:8px}
+.rail{background:var(--c);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:7px 12px;font-weight:700;font-size:14px}
+.rail button{border:0;background:none;color:#fff;font:inherit;padding:2px 0;cursor:pointer;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail .pv{text-align:left}.rail .nx{text-align:right}.rail button:disabled{opacity:.45}
+.rail em{font-style:normal;background:#fff;color:var(--c);border-radius:99px;padding:0 12px;font-size:12px}
+.hero{position:relative;margin:4px 0 0;border-radius:14px;overflow:hidden;background:#ddd;aspect-ratio:4/3;max-height:320px;width:100%}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;left:10px;bottom:7px;right:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000}
+.tl{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:8px 12px 2px}
+.am{display:inline-block;margin:6px 0 0 6px;border:1px solid var(--c);color:var(--c);border-radius:6px;padding:2px 8px;font:700 13px/1.4 var(--zh);text-decoration:none;vertical-align:top}
+.am::after{content:" ↗";font-size:11px}
+.cards{display:flex;gap:12px;overflow-x:auto;margin:0 -12px;padding:0 12px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 80%;max-width:340px;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;scroll-snap-align:start}
+.card .ph{position:relative;aspect-ratio:16/10;background:#ddd}.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .cb{padding:10px 12px 12px}.card .cb b{font-size:16px}.card .cb .z{font:15px/1.4 var(--zh);color:var(--ink2)}
+.card .cb p{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+.card .lk{display:flex;gap:16px;margin-top:8px}.card .lk a,.card .lk button{border:0;background:none;padding:0;color:var(--c);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+.map{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#e8e4dc}
+.map img{display:block;width:100%;height:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;border:3px solid #fff;display:grid;place-items:center;font:700 13px/1 system-ui;text-decoration:none;box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.pin.h{background:var(--ink)}
+.pin.lb{width:auto;height:auto;border-radius:99px;padding:3px 9px;font:700 13px/1.3 var(--zh);white-space:nowrap;transform:translate(10px,-50%)}
+.pin.lb.l{transform:translate(calc(-100% - 10px),-50%)}.pin.lb.u{transform:translate(-50%,calc(-100% - 10px))}
+.dotp{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid #fff;transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.mapcr{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.85);font-size:10px;padding:1px 6px;color:#333;border-top-left-radius:6px}
+.lgd{list-style:none;margin:8px 0 0;padding:0;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.lgd li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--rule);font-size:14px}.lgd li:last-child{border-bottom:0}
+.lgd i{font-style:normal;flex:0 0 24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 12px/1 system-ui}
+.lgd i.h{background:var(--ink)}.lgd span{flex:1;min-width:0}.lgd .am{margin:0;flex:none}
+.credits{font-size:11px;color:var(--ink2);margin:16px 2px 4px;line-height:1.5}.credits a{color:inherit}
+.amnote{font-size:12px;color:var(--ink2);margin:6px 2px 0}
+</style>
+</head>
+<body>
+
+<section class="page on" id="pg-plan">
+  <header class="sign" id="sign"></header>
+  <div class="rail" id="rail"></div>
+  <div class="days" id="days"></div>
+  <main id="day"></main>
+</section>
+
+<section class="page" id="pg-move">
+  <div class="wrap">
+    <h2>เส้นทางทั้งทริป</h2>
+    <div id="tripMap"></div>
+    <h2>การเดินทางทุกช่วง</h2>
+    <p class="small muted" style="margin-top:-4px">เวลาเป็นค่าประมาณ · ราคารถให้ดูในแอปก่อนกดเรียก · แตะชื่อภาษาจีนเพื่อขยายให้คนขับดูหรือคัดลอกไปวางใน DiDi / Amap</p>
+    <div id="legs"></div>
+  </div>
+</section>
+
+<section class="page" id="pg-docs">
+  <div class="wrap">
+    <h2>ใบจองทั้งหมด</h2>
+    <p class="small muted" style="margin-top:-4px">แตะชื่อภาษาจีนเพื่อขยายให้คนขับ DiDi หรือแท็กซี่ดู · PIN ของใบจองไม่ได้ใส่ไว้ที่นี่ ดูในไฟล์ PDF</p>
+    <div id="docs"></div>
+  </div>
+</section>
+
+<section class="page" id="pg-prep">
+  <div class="wrap">
+    <h2>อากาศช่วงนี้ (ประมาณ)</h2>
+    <div class="wx">
+      <div><b>成都</b><span>หนาวชื้น ฟ้าครึ้ม<br>ราว 5–12°C</span></div>
+      <div><b>重庆</b><span>หนาวชื้น หมอก<br>ราว 7–13°C</span></div>
+      <div><b>北京</b><span>หนาวแห้ง ลมแรง<br>ราว −6–5°C</span></div>
+    </div>
+    <p class="small muted">ปี้เผิงโกว (7 ธ.ค.) อยู่บนภูเขาสูง หนาวกว่าเฉิงตูมาก ติดลบได้ และอาจมีหิมะ</p>
+    <p class="small muted">ตัวเลขเป็นค่าทั่วไปของต้นเดือนธันวาคม ไม่ใช่พยากรณ์ — เช็กใน MojiWeather ก่อนออกจากที่พักทุกเช้า · ปักกิ่งหนาวกว่าสองเมืองแรกมาก เตรียมเสื้อกันหนาวตัวหนาไว้ใส่วันที่ 10–11</p>
+    <h2>ก่อนออกจากบ้าน</h2>
+    <ul class="check panel" id="chk"></ul>
+    <h2>แอปในโฟลเดอร์ "เที่ยวจีน"</h2>
+    <ul class="check panel" id="apps"></ul>
+  </div>
+</section>
+
+<section class="page" id="pg-money">
+  <div class="wrap">
+    <h2>สรุปค่าใช้จ่าย</h2>
+    <div class="sum" id="sum"></div>
+    <h2>รายการ</h2>
+    <div class="chips" id="chips"></div>
+    <ul class="exp" id="exp"></ul>
+    <h2>ตั้งค่า</h2>
+    <div class="panel">
+      <label class="f" for="rate">1 หยวน = กี่บาท</label>
+      <input type="number" id="rate" step="0.01" inputmode="decimal">
+      <p class="small muted" style="margin:6px 0 0">ตั้งต้น 4.50 ตามรีวิวที่เซฟไว้ (300 หยวน = 1,350 บาท) แก้ให้ตรงเรตที่แลกจริงได้</p>
+      <div class="row2" style="margin-top:12px"><button class="btn ghost" id="bCsv">ส่งออก CSV</button><button class="btn red" id="bReset">ล้างรายการทั้งหมด</button></div>
+    </div>
+  </div>
+</section>
+
+<button class="fab" id="fab">＋ จดค่าใช้จ่าย</button>
+
+<nav class="tabs">
+  <button class="on" data-p="plan"><b>🗓</b>แผน</button>
+  <button data-p="move"><b>🧭</b>เดินทาง</button>
+  <button data-p="docs"><b>🎫</b>ใบจอง</button>
+  <button data-p="prep"><b>🎒</b>เตรียมตัว</button>
+  <button data-p="money"><b>💴</b>ค่าใช้จ่าย</button>
+</nav>
+
+<dialog id="zhDlg">
+  <div class="small muted" id="zhTh"></div>
+  <div id="zhBig" class="zh"></div>
+  <div id="zhAddr"></div>
+  <div class="acts"><button class="btn ghost" id="zhCopy">คัดลอก</button><a class="btn ghost" id="zhAmap" style="text-align:center;text-decoration:none;font-family:var(--zh)">高德 Amap</a><button class="btn" id="zhClose">ปิด</button></div>
+  <p class="small muted" style="margin:8px 0 0">คัดลอกแล้วไปวางในช่องค้นหาของ Amap หรือ DiDi ได้เลย</p>
+</dialog>
+
+<dialog id="eDlg">
+  <form method="dialog" id="eForm">
+    <h3 id="eTitle">จดค่าใช้จ่าย</h3>
+    <label class="f" for="eName">รายการ</label><input type="text" id="eName" required placeholder="เช่น หม้อไฟมื้อเย็น">
+    <div class="row2">
+      <div><label class="f" for="eAmt">จำนวนเงิน</label><input type="number" id="eAmt" inputmode="decimal" step="any" required placeholder="0"></div>
+      <div><label class="f">สกุลเงิน</label><div class="seg" id="eCur"><button type="button" data-v="CNY">¥ หยวน</button><button type="button" data-v="THB">฿ บาท</button></div></div>
+    </div>
+    <div class="row2">
+      <div><label class="f" for="eDay">วัน</label><select id="eDay"></select></div>
+      <div><label class="f" for="eCat">หมวด</label><select id="eCat"></select></div>
+    </div>
+    <label class="f" for="eNote">หมายเหตุ</label><input type="text" id="eNote" placeholder="ไม่บังคับ">
+    <div class="acts"><button type="button" class="btn red" id="eDel">ลบ</button><button type="button" class="btn ghost" id="eCancel">ยกเลิก</button><button type="submit" class="btn">บันทึก</button></div>
+  </form>
+</dialog>
+
+<script>
+/* ================= ข้อมูลทริป =================
+   แหล่งที่มา:
+   - ตั๋วขาไป: E-itinerary.pdf (Trip.com 1658117376395876)
+   - ตั๋วขากลับ: อีเมล Trip.com 1658117376608292 + ภาพหน้าจอ IMG_4040
+   - ที่พัก: Check-in voucher (1) ฉงชิ่ง / (2) เฉิงตู / Check-in voucher.pdf ปักกิ่ง
+   - รถตู้ปี้เผิงโกว 7 ธ.ค.: ลักขณาแจ้งในแชตว่าจองแล้ว ไม่มีใบจอง
+   - ไอเดียที่เที่ยว/ร้าน/ราคา: ภาพรีวิวที่ลักขณาเซฟไว้ใน G:\My Drive\เฉิงตู ฉงชิ่ง ปักกิ่ง 2026
+   ส่วนที่ยังไม่มีใบจอง ใส่ need:true ให้ขึ้นป้ายแดง */
+const CITY={
+  bkk:{zh:'曼谷',c:'#5b5f66'},
+  cd:{zh:'成都',c:'#2f7d4f'},
+  cq:{zh:'重庆',c:'#c2410c'},
+  bj:{zh:'北京',c:'#a3192a'}
+};
+
+const PLACE={
+  hotelCD:{th:'ที่พักเฉิงตู — Anlige New Chinese Apartment',zh:'安丽阁·新中式公寓（成都太古里春熙路店）',addr:'成都市锦江区东大街下东大街段37号206室'},
+  hotelCQ:{th:'ที่พักฉงชิ่ง — Fandiao Homestay',zh:'梵调美宿（解放碑洪崖洞店）',addr:'重庆市渝中区沧白路46号南国丽景19-8'},
+  hotelBJ:{th:'ที่พักปักกิ่ง — Beijing Renren Grand Hotel',zh:'燕京人人大酒店（北京天安门广场前门地铁站店）',addr:'北京市东城区前门东大街16号楼'},
+  tfu:{th:'สนามบินเฉิงตูเทียนฝู่ T1',zh:'成都天府国际机场 T1航站楼'},
+  ckg:{th:'สนามบินฉงชิ่งเจียงเป่ย T3',zh:'重庆江北国际机场 T3航站楼'},
+  pkx:{th:'สนามบินปักกิ่งต้าซิง',zh:'北京大兴国际机场'},
+  wyc:{th:'ป้ายจุดขึ้นรถเรียกผ่านแอป (DiDi)',zh:'网约车上车点'},
+  taxi:{th:'ป้ายคิวแท็กซี่',zh:'出租车'},
+  six:{th:'ประเภทรถ 6 ที่นั่ง ใน DiDi',zh:'六座商务'},
+  chunxi:{th:'สถานี Metro ชุนซีลู่ (สาย 2/3)',zh:'春熙路站'},
+  cdE:{th:'สถานีรถไฟเฉิงตูตะวันออก',zh:'成都东站'},
+  cdEm:{th:'สถานี Metro ใต้สถานีรถไฟเฉิงตูตะวันออก',zh:'成都东客站（地铁站）',cy:'成都'},
+  rengong:{th:'ช่องเจ้าหน้าที่ (เมื่อเครื่องสแกนไม่รับพาสปอร์ต)',zh:'人工通道'},
+  jianpiao:{th:'ประตูขึ้นรถไฟ',zh:'检票口'},
+  cqN:{th:'สถานีรถไฟฉงชิ่งเหนือ',zh:'重庆北站'},
+  cqW:{th:'สถานีรถไฟฉงชิ่งตะวันตก',zh:'重庆西站',cy:'重庆'},
+  spb:{th:'สถานีรถไฟซาผิงป้า',zh:'沙坪坝站',cy:'重庆'},
+  xsz:{th:'สถานี Metro เสี่ยวสือจื้อ (ใกล้ที่พักฉงชิ่งสุด)',zh:'小什字站',cy:'重庆'},
+  dxline:{th:'รถไฟฟ้าสนามบินต้าซิง',zh:'大兴机场线',cy:'北京'},
+  caoqiao:{th:'สถานีเฉ่าเฉียว (ปลายรถไฟฟ้าสนามบินในเมือง)',zh:'草桥站'},
+  qianmen:{th:'สถานี Metro เฉียนเหมิน (สาย 2)',zh:'前门站',cy:'北京'},
+  bpg:{th:'ปี้เผิงโกว',zh:'毕棚沟景区'},
+  panda:{th:'ศูนย์วิจัยแพนด้ายักษ์เฉิงตู',zh:'成都大熊猫繁育研究基地'},
+  kz:{th:'ตรอกกว้าง-ตรอกแคบ',zh:'宽窄巷子'},
+  wsy:{th:'วัดเหวินซู',zh:'文殊院'},
+  dcs:{th:'วัดต้าฉือ',zh:'大慈寺'},
+  wh:{th:'วัดอู่โหว + ถนนจิ่นหลี่',zh:'武侯祠 锦里古街'},
+  tkl:{th:'ไท่กู่หลี่ / วัดต้าฉือ / IFS',zh:'成都远洋太古里'},
+  hyd:{th:'หงหยาต้ง',zh:'洪崖洞'},
+  lzb:{th:'สถานีหลี่จื่อป้า (รถไฟทะลุตึก)',zh:'李子坝站'},
+  cable:{th:'กระเช้าข้ามแม่น้ำแยงซี',zh:'长江索道'},
+  raff:{th:'ราฟเฟิลส์ซิตี้ ฉงชิ่ง',zh:'重庆来福士'},
+  qmdj:{th:'ถนนคนเดินเฉียนเหมิน',zh:'前门大街'},
+  wumen:{th:'ทางเข้าพระราชวังต้องห้าม — ประตูอู่เหมิน',zh:'故宫博物院 午门'},
+  dhm:{th:'จุดตรวจทางประตูตงหัวเหมิน (คิวสั้นกว่า)',zh:'东华门'},
+  swm:{th:'ทางออกพระราชวัง — ประตูเสินอู่เหมิน (ด้านเหนือ)',zh:'神武门'},
+  jyht:{th:'สถานี Metro จินอวี่หูท่ง',zh:'金鱼胡同站',cy:'北京'},
+  wfj:{th:'ถนนหวังฝูจิ่ง',zh:'王府井步行街'},
+  el:{th:'เอ๋อหลิงเอ้อร์ฉ่าง (โรงงานเก่าย่านคาเฟ่)',zh:'鹅岭二厂文创公园'},
+  lmh:{th:'ถนนเก่าหลงเหมินฮ่าว',zh:'龙门浩老街'},
+  jfb:{th:'จัตุรัสเจี่ยฟางเปย',zh:'解放碑步行街'},
+  bkk:{th:'สนามบินสุวรรณภูมิ',zh:'素万那普机场'}
+};
+
+/* สร้างโดย tools/สร้างสื่อ.py — อย่าแก้มือ */
+const PHOTO={"panda": {"f": "img/panda.jpg", "cr": "Colegota / CC BY-SA 2.5 es", "u": "https://commons.wikimedia.org/wiki/File:Chengdu-pandas-d10.jpg"}, "wsy": {"f": "img/wsy.jpg", "cr": "Paul Louis / CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Offering_burning_at_Wenshu_temple,_Chengdu.jpg"}, "kz": {"f": "img/kz.jpg", "cr": "Daderot / CC0", "u": "https://commons.wikimedia.org/wiki/File:Street_scene_-_Kuanzhai_Alleys_-_Chengdu,_China_-_DSC05311.jpg"}, "tkl": {"f": "img/tkl.jpg", "cr": "Baycrest / CC BY-SA 2.5", "u": "https://commons.wikimedia.org/wiki/File:Sino-Ocean_Taikoo_Li_Chengdu.jpg"}, "tkl2": {"f": "img/tkl2.jpg", "cr": "EditQ / CC0", "u": "https://commons.wikimedia.org/wiki/File:Sino-Ocean_Taikoo_Li_Chengdu_9.jpg"}, "dcs": {"f": "img/dcs.jpg", "cr": "来斤小仓鼠吧 / CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Details_of_Daci_Temple_%26_Tai_Koo_Li_Chengdu_12_15_10_971000.jpeg"}, "bpg": {"f": "img/bpg.jpg", "cr": "geoff leng / CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:%E6%AF%95%E6%A3%9A%E6%B2%9F.jpg"}, "bpg2": {"f": "img/bpg2.jpg", "cr": "Culantor Lin / CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:%E7%95%A2%E6%A3%9A%E6%BA%9D_Bipenggou_Valley_1.jpg"}, "hyd": {"f": "img/hyd.jpg", "cr": "Yumeto / CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:20250521_Hongyadong_(223429).jpg"}, "hyd2": {"f": "img/hyd2.jpg", "cr": "GeoffLeng / CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E6%B4%AA%E5%B4%96%E6%B4%9E.jpg"}, "lzb": {"f": "img/lzb.jpg", "cr": "David290 / CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba_2252.jpg"}, "el": {"f": "img/el.jpg", "cr": "Bärtschi, Hans-Peter / CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Eling_and_Niujiaotuo,_Chongqing_2002_SIK_03-056646-Print.jpg"}, "cable": {"f": "img/cable.jpg", "cr": "de:Hans-Peter Bärtschi / CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:SIK_03-056622_Yangtze_River_Cableway.tiff"}, "raff": {"f": "img/raff.jpg", "cr": "Suicasmo / CC0", "u": "https://commons.wikimedia.org/wiki/File:Raffles_City_Chongqing_20260507-1.jpg"}, "jfb": {"f": "img/jfb.jpg", "cr": "HoweyYuan / CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Jiefangbei_CBD_20240721.jpg"}, "cdE": {"f": "img/cdE.jpg", "cr": "TowerCard / CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Chengdu_East_Railway_Station_2011-05-08.jpg"}, "gugong": {"f": "img/gugong.jpg", "cr": "Gisling / CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony.JPG"}, "gugong2": {"f": "img/gugong2.jpg", "cr": "CEphoto, Uwe Aranas / CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Beijing_China_Forbidden-City-03.jpg"}, "qmdj": {"f": "img/qmdj.jpg", "cr": "Romain Pontida / CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Qianmen_street,_Beijing,_China_-_%E5%8C%97%E4%BA%AC%EF%BC%8C%E4%B8%AD%E5%9B%BD_(10226037583).jpg"}, "wfj": {"f": "img/wfj.jpg", "cr": "TurnOnTheNight / CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Wangfujing_Street_from_south_to_north_20251002150511.jpg"}};
+const MAPS={"cd-day2": {"f": "img/map-cd-day2.jpg", "r": 75.0, "pos": {"hotelCD": [45.98, 75.42], "panda": [65.48, 24.58], "wsy": [42.64, 61.47], "kz": [34.52, 67.19], "tkl": [46.75, 73.83]}}, "d1": {"f": "img/map-d1.jpg", "r": 75.0, "pos": {"tfu": [66.67, 74.62], "hotelCD": [33.33, 25.38]}}, "d2": {"f": "img/map-d2.jpg", "r": 75.0, "pos": {"panda": [65.48, 24.58], "wsy": [42.64, 61.47], "kz": [34.52, 67.19], "tkl": [46.75, 73.83], "hotelCD": [45.98, 75.42]}}, "d3": {"f": "img/map-d3.jpg", "r": 75.0, "pos": {"bpg": [24.0, 26.88], "hotelCD": [76.0, 73.12]}}, "d4": {"f": "img/map-d4.jpg", "r": 75.0, "pos": {"dcs": [21.62, 30.84], "cdE": [22.93, 31.73], "hyd": [78.37, 69.12], "hotelCD": [21.58, 30.95], "hotelCQ": [78.42, 69.16]}}, "d5": {"f": "img/map-d5.jpg", "r": 75.0, "pos": {"lzb": [29.13, 55.47], "el": [30.67, 57.79], "cable": [65.94, 52.83], "lmh": [70.87, 51.96], "raff": [64.99, 42.21], "hyd": [59.32, 44.98], "hotelCQ": [60.97, 46.44]}}, "d6a": {"f": "img/map-d6a.jpg", "r": 65.0, "pos": {"jfb": [42.84, 76.85], "ckg": [57.16, 23.15], "hotelCQ": [43.61, 75.67]}}, "d6b": {"f": "img/map-d6b.jpg", "r": 75.0, "pos": {"pkx": [53.18, 81.7], "caoqiao": [46.82, 26.72], "qmdj": [51.33, 19.19], "hotelBJ": [51.78, 18.3]}}, "d7": {"f": "img/map-d7.jpg", "r": 75.0, "pos": {"dhm": [46.24, 41.25], "wumen": [40.98, 44.99], "swm": [39.49, 22.66], "wfj": [60.51, 41.48], "hotelBJ": [48.8, 77.34]}}, "trip": {"f": "img/map-trip.jpg", "r": 86.67, "pos": {"bkk": [35.16, 82.56], "hotelCD": [41.48, 42.27], "hotelCQ": [46.22, 45.03], "hotelBJ": [64.84, 17.44]}}};
+const COORD={"hotelCD": [30.65319, 104.07938], "tfu": [30.30355, 104.44571], "panda": [30.74323, 104.13293], "wsy": [30.6779, 104.07021], "kz": [30.66777, 104.04792], "tkl": [30.656, 104.0815], "ifs": [30.65773, 104.07907], "dcs": [30.65648, 104.08115], "cdE": [30.63118, 104.13889], "chunxi": [30.6545, 104.0775], "bpg": [31.30637, 102.93678], "hotelCQ": [29.56377, 106.5776], "hyd": [29.56507, 106.57534], "jfb": [29.56011, 106.57337], "lzb": [29.55568, 106.53388], "el": [29.5536, 106.536], "cable": [29.55804, 106.58444], "lmh": [29.55882, 106.59121], "raff": [29.56756, 106.58313], "cqN": [29.61232, 106.54727], "ckg": [29.72673, 106.65203], "hotelBJ": [39.89933, 116.39696], "qmdj": [39.89371, 116.39195], "wumen": [39.91212, 116.39159], "swm": [39.92094, 116.39057], "dhm": [39.91359, 116.39521], "wfj": [39.9135, 116.405], "caoqiao": [39.84609, 116.34243], "pkx": [39.49734, 116.41231], "bkk": [13.68188, 100.74858]};
+
+/* ภาพหัววัน · การ์ดที่เที่ยว · แผนที่ ของแต่ละวัน (เรียงตาม DAYS) */
+const DAYMEDIA=[
+  {hero:'tkl2',sights:[],maps:['d1']},
+  {hero:'panda',sights:['panda','wsy','kz','tkl'],maps:['d2']},
+  {hero:'bpg',sights:['bpg'],maps:['d3']},
+  {hero:'hyd',sights:['dcs','cdE','hyd'],maps:['d4']},
+  {hero:'lzb',sights:['lzb','el','cable','raff'],maps:['d5']},
+  {hero:'qmdj',sights:['jfb','qmdj'],maps:['d6a','d6b']},
+  {hero:'gugong',sights:['gugong','wfj'],maps:['d7']}
+];
+/* คำอธิบายสั้นบนการ์ด (ความรู้ทั่วไป ไม่ได้มาจากใบจอง) · p = คีย์ใน PLACE ที่ใช้เปิด Amap */
+const SIGHT={
+  panda:{p:'panda',x:'แพนด้ายักษ์และแพนด้าแดง ไปให้ถึงช่วงเช้า แพนด้าตื่นตัวที่สุด'},
+  wsy:{p:'wsy',x:'วัดพุทธเก่าใจกลางเมือง มีโรงน้ำชาและร้านอาหารเจในวัด'},
+  kz:{p:'kz',x:'ตรอกบ้านเก่าสามสาย ร้านขนม ของฝาก และร้านน้ำชา'},
+  tkl:{p:'tkl',x:'ย่านช้อปปิ้งรอบวัดต้าฉือ · แพนด้าปีนตึก IFS อยู่ติดกัน · เดินกลับที่พักได้'},
+  bpg:{p:'bpg',x:'หุบเขาหิมะ ทะเลสาบ ป่าสน · นั่งรถของอุทยานขึ้นจุดสูงก่อน แล้วไล่ลงมา',ph:'bpg2'},
+  dcs:{p:'dcs',x:'วัดเก่ากลางย่านไท่กู่หลี่ เดินจากที่พักได้'},
+  cdE:{p:'cdE',x:'สถานีรถไฟความเร็วสูงไปฉงชิ่ง เผื่อเวลาตรวจพาสปอร์ตและกระเป๋า'},
+  hyd:{p:'hyd',x:'อาคารไม้ริมผาเปิดไฟยามค่ำ อยู่ติดที่พัก',ph:'hyd2'},
+  lzb:{p:'lzb',x:'รถไฟฟ้าสาย 2 วิ่งทะลุตึก ดูได้จากลานด้านล่างสถานี'},
+  el:{p:'el',x:'โรงงานเก่าบนเนินที่กลายเป็นย่านคาเฟ่และร้านศิลปะ วิวเมืองกว้าง'},
+  cable:{p:'cable',x:'กระเช้าข้ามแม่น้ำแยงซี ลงฝั่งใต้แล้วเดินถนนเก่าหลงเหมินฮ่าวต่อ'},
+  raff:{p:'raff',x:'ตึกรูปใบเรือตรงที่แม่น้ำแยงซีกับเจียหลิงบรรจบ สวยตอนเปิดไฟ'},
+  jfb:{p:'jfb',x:'จัตุรัสใจกลางเมืองฉงชิ่ง เดินจากที่พักได้'},
+  qmdj:{p:'qmdj',x:'ถนนคนเดินหน้าประตูเฉียนเหมิน อยู่หน้าที่พักปักกิ่ง'},
+  gugong:{p:'wumen',x:'วังของจักรพรรดิจีน เดินจากใต้ขึ้นเหนือ ราว 3 ชั่วโมง',ph:'gugong2'},
+  wfj:{p:'wfj',x:'ถนนช้อปปิ้งสายหลักของปักกิ่ง กินมื้อกลางวันก่อนกลับที่พัก'}
+};
+/* ลิงก์ค้นใน 高德地图 (Amap) — ใช้ชื่อจีนค้นในฐานข้อมูลของ Amap เอง ซึ่งแม่นกว่าพิกัดจาก OpenStreetMap
+   callnative=1 ให้เปิดแอปถ้ามีในเครื่อง ไม่มีก็เปิดหน้าเว็บของ Amap */
+function cityOf(k){const p=PLACE[k];if(!p)return null;if(p.cy)return p.cy;const c=COORD[k];if(!c)return null;
+  if(c[0]<20)return null;if(c[0]>38)return '北京';if(c[1]>106)return '重庆';if(c[1]<103.5)return '';return '成都'}
+function amapUrl(k){const cy=cityOf(k);if(cy==null)return '';
+  return 'https://uri.amap.com/search?keyword='+encodeURIComponent(PLACE[k].zh)+(cy?'&city='+encodeURIComponent(cy):'')+'&src=trip&callnative=1'}
+const amA=(k,t)=>{const u=amapUrl(k);return u?`<a class="am" href="${u}" target="_blank" rel="noopener">${t||'高德'}</a>`:''};
+function photoCredit(keys){const seen=new Set();return keys.filter(k=>PHOTO[k]&&!seen.has(k)&&seen.add(k)).map(k=>`<a href="${PHOTO[k].u}" target="_blank" rel="noopener">${esc(PHOTO[k].cr)}</a>`).join(' · ')}
+function mapHtml(id,opt={}){
+  const m=MAPS[id];let n=0;const items=[];
+  const pins=Object.entries(m.pos).map(([k,[x,y]])=>{const h=k.startsWith('hotel');const lab=opt.label?esc(opt.label[k]||PLACE[k].th):(h?'★':++n);
+    items.push({k,h,lab});const u=amapUrl(k);
+    if(opt.label)return `<span class="dotp" style="left:${x}%;top:${y}%"></span><a class="pin lb ${(opt.side||{})[k]||''}" style="left:${x}%;top:${y}%" ${u?`href="${u}" target="_blank" rel="noopener"`:''}>${lab}</a>`;
+    return `<a class="pin ${h?'h':''}" style="left:${x}%;top:${y}%" ${u?`href="${u}" target="_blank" rel="noopener"`:''} aria-label="${esc(PLACE[k].th)}">${lab}</a>`}).join('');
+  const line=opt.line?`<svg viewBox="0 0 100 ${m.r}" preserveAspectRatio="none"><polyline points="${opt.line.map(k=>m.pos[k][0]+','+(m.pos[k][1]*m.r/100)).join(' ')}" fill="none" stroke="var(--c)" stroke-width=".8" stroke-dasharray="2 1.4" stroke-linejoin="round"/></svg>`:'';
+  const lgd=opt.label?'':`<ul class="lgd">${items.map(i=>`<li><i class="${i.h?'h':''}">${i.lab}</i><span>${esc(PLACE[i.k].th)}</span>${amA(i.k)}</li>`).join('')}</ul>`;
+  return `<div class="map"><img src="${m.f}" alt="แผนที่" loading="lazy">${line}${pins}<span class="mapcr">© OpenStreetMap contributors</span></div>${lgd}`;
+}
+
+/* แผนรายวัน — ที่เที่ยวเขียนแบบคร่าว ๆ ตามที่ลักขณาขอ ส่วนช่วงเดินทางชี้ไปที่ LEGS (leg:'L1') */
+const DAYS=[
+ {d:'2026-12-05',city:'cd',title:'บินเข้าเฉิงตู',sub:'กรุงเทพฯ → เฉิงตู ถึงดึก',
+  stops:[
+   {t:'15:20',b:'ถึงสุวรรณภูมิ',s:'ถึงก่อนเครื่องออก 3 ชั่วโมงตามที่ Trip.com แนะนำ'},
+   {t:'18:20',b:'Sichuan Airlines 3U3936',s:'PNR PGSRZ8',key:1,tag:'ok'},
+   {t:'22:20',b:'ถึงเทียนฝู่ T1 → ตม. → รับกระเป๋า',p:'tfu',key:1},
+   {t:'23:30',b:'สนามบิน → ที่พัก',s:'รถเรียกผ่านแอป ราว 1 ชั่วโมง',leg:'L1',key:1},
+   {t:'~00:30',b:'เช็กอิน Anlige (3 คืน)',s:'ค่าห้อง CNY 626 จ่ายที่โรงแรม',p:'hotelCD',tag:'ok'}
+  ],
+  notes:[
+   {red:1,h:'ก่อนขึ้นเครื่อง ทักโรงแรมว่าจะถึงราวเที่ยงคืน',x:'ทักผ่านแชตใน Trip.com หรือขอ WeChat ของโรงแรมไว้ จากรีวิวที่เซฟไว้: ถ้าถึงดึก โรงแรมจะให้ส่งรูปพาสปอร์ตทาง WeChat แล้วส่งรหัสเข้าห้องมาให้'}
+  ]},
+ {d:'2026-12-06',city:'cd',title:'เที่ยวในเมืองเฉิงตู',sub:'แพนด้า · วัดเหวินซู · ตรอกกว้างแคบ · ไท่กู่หลี่',
+  stops:[
+   {t:'เช้า',b:'ศูนย์วิจัยแพนด้ายักษ์',s:'ไปให้ถึงราว 07:30 เพราะแพนด้าตื่นตัวช่วงเช้า · นั่ง DiDi จากที่พัก',p:'panda',key:1},
+   {t:'เที่ยง',b:'วัดเหวินซู',s:'วัดเก่าใจกลางเมือง มีโรงน้ำชาและร้านมังสวิรัติในวัด',p:'wsy'},
+   {t:'บ่าย',b:'ตรอกกว้าง-ตรอกแคบ',p:'kz',key:1},
+   {t:'ค่ำ',b:'ไท่กู่หลี่ · แพนด้าปีนตึก IFS',s:'อยู่ใกล้ที่พัก เดินกลับได้',p:'tkl'},
+   {t:'',b:'นอนเร็ว พรุ่งนี้ออกเช้ามาก',s:'เตรียมเสื้อกันหนาวสำหรับภูเขา'}
+  ],
+  notes:[{red:1,h:'จองตั๋วแพนด้าก่อนไป',x:'ตั๋วระบุชื่อตามพาสปอร์ต จองใน Trip.com ทั้ง 3 คน'}]},
+ {d:'2026-12-07',city:'cd',title:'ปี้เผิงโกว เต็มวัน',sub:'รถตู้พร้อมคนขับ · จองแล้ว',
+  stops:[
+   {t:'~06:30',b:'คนขับมารับที่ที่พัก',s:'เวลาตามที่นัดกับคนขับ',leg:'L2',key:1,tag:'ok'},
+   {t:'สาย',b:'ถึงปี้เผิงโกว',s:'ซื้อตั๋วเข้า + รถในอุทยานที่ทางเข้า ใช้พาสปอร์ต',p:'bpg',key:1},
+   {t:'กลางวัน',b:'เที่ยวในอุทยาน',s:'นั่งรถของอุทยานขึ้นไปจุดสูงก่อน แล้วไล่ลงมาตามจุดจอด · หิมะ ทะเลสาบ ภูเขา'},
+   {t:'บ่าย',b:'ออกจากอุทยาน เดินทางกลับ'},
+   {t:'~22:00',b:'ถึงที่พัก',s:'แผนในรีวิวที่เซฟไว้ออก 06:30 กลับถึง 22:00'}
+  ],
+  notes:[
+   {h:'หนาวกว่าในเมืองมาก',x:'ในอุทยานอยู่บนภูเขาสูง อุณหภูมิติดลบได้ ใส่เสื้อกันหนาวตัวหนา ถุงมือ หมวก รองเท้ากันลื่น · ถ้าเด็กเวียนหัว หายใจไม่อิ่ม ให้พักและอย่าวิ่ง'},
+   {h:'ค่าเข้า + รถในอุทยาน',x:'รีวิวที่เซฟไว้จ่าย 1,922.02 บาท สำหรับ 2 คน (ตกคนละ 961 บาท) · พกพาสปอร์ตทั้ง 3 เล่ม'}
+  ]},
+ {d:'2026-12-08',city:'cq',title:'ย้ายไปฉงชิ่ง',sub:'รถไฟความเร็วสูง · คืนแรกที่หงหยาต้ง',
+  stops:[
+   {t:'เช้า',b:'เที่ยวเฉิงตูช่วงเช้า + ซื้อของฝาก',s:'วัดต้าฉือ ถนนชุนซีลู่ อยู่ในระยะเดินจากที่พัก',p:'dcs'},
+   {t:'11:30',b:'เช็กเอาต์ Anlige',s:'เช็กเอาต์ได้ถึง 14:00',p:'hotelCD'},
+   {t:'12:00',b:'ที่พัก → สถานีเฉิงตูตะวันออก → รถไฟ',s:'Metro สาย 2 ราว 20 นาที · รถไฟราว 1–1.5 ชั่วโมง',leg:'L3',key:1,tag:'no'},
+   {t:'~15:00',b:'สถานีฉงชิ่ง → ที่พัก',s:'รถเรียกผ่านแอป ราว 30–40 นาที',leg:'L4',key:1},
+   {t:'~16:00',b:'เช็กอิน Fandiao Homestay (2 คืน)',s:'จ่ายแล้ว',p:'hotelCQ',tag:'ok'},
+   {t:'ค่ำ',b:'หงหยาต้งเปิดไฟ + หม้อไฟฉงชิ่ง',s:'อยู่ติดที่พัก เดินลงไปได้ · สั่งเผ็ดน้อย 微辣 หรือไม่เผ็ด 不辣',p:'hyd'}
+  ],
+  notes:[{red:1,h:'ยังไม่เห็นตั๋วรถไฟวันนี้',x:'จองใน Trip.com หรือ Railway12306 ด้วยพาสปอร์ตทั้ง 3 คน · รายละเอียดอยู่ในแท็บ "เดินทาง"'}]},
+ {d:'2026-12-09',city:'cq',title:'เที่ยวในเมืองฉงชิ่ง',sub:'เมือง 8 มิติ',
+  stops:[
+   {t:'เช้า',b:'รถไฟทะลุตึกหลี่จื่อป้า + เอ๋อหลิงเอ้อร์ฉ่าง',p:'lzb',key:1},
+   {t:'บ่าย',b:'กระเช้าข้ามแม่น้ำแยงซี + ถนนเก่าหลงเหมินฮ่าว',p:'cable'},
+   {t:'ค่ำ',b:'ราฟเฟิลส์ซิตี้ จุดแม่น้ำสองสายบรรจบ',p:'raff'}
+  ],
+  notes:[{h:'ฉงชิ่งเป็นเมืองเนิน บันไดเยอะมาก',x:'ระยะที่ดูใกล้ในแผนที่อาจต้องขึ้นลงหลายชั้น นั่ง DiDi ช่วยประหยัดแรงเด็กได้มาก'}]},
+ {d:'2026-12-10',city:'bj',title:'บินไปปักกิ่ง',sub:'เที่ยวฉงชิ่งช่วงเช้า → ปักกิ่ง · คืนเดียวใกล้เทียนอันเหมิน',
+  stops:[
+   {t:'เช้า',b:'เที่ยวฉงชิ่งช่วงเช้าใกล้ที่พัก',s:'วัดหลัวฮั่น (罗汉寺) หรือจัตุรัสเจี่ยฟางเปย เดินได้ทั้งคู่ · เก็บกระเป๋าให้เสร็จก่อนออก'},
+   {t:'11:30',b:'เช็กเอาต์ Fandiao',s:'ต้องออกก่อน 12:00',p:'hotelCQ'},
+   {t:'12:00',b:'ที่พัก → สนามบินเจียงเป่ย T3',s:'รถเรียกผ่านแอป ราว 40 นาที',leg:'L5',key:1},
+   {t:'15:40',b:'Air China CA8677',s:'PNR QCMXBY',key:1,tag:'ok'},
+   {t:'18:30',b:'ถึงปักกิ่งต้าซิง → รับกระเป๋า',p:'pkx',key:1},
+   {t:'19:00',b:'สนามบิน → ที่พัก',s:'รถไฟฟ้าสนามบิน + รถเรียกผ่านแอป ราว 1–1.5 ชั่วโมง',leg:'L6',key:1},
+   {t:'~20:30',b:'เช็กอิน Renren Grand Hotel (1 คืน)',s:'จ่ายแล้ว CNY 248',p:'hotelBJ',tag:'ok'},
+   {t:'ค่ำ',b:'ถนนคนเดินเฉียนเหมิน',s:'อยู่หน้าที่พัก เดินได้ · กินเป็ดปักกิ่งมื้อเย็น',p:'qmdj'}
+  ],
+  notes:[
+   {h:'ปักกิ่งหนาวกว่าที่คิดมาก',x:'หยิบเสื้อกันหนาวตัวหนาใส่กระเป๋าถือ ใส่ก่อนออกจากสนามบิน'},
+   {h:'ตอนเช็กอิน ขอเช็กเอาต์สาย',x:'ใบจองมีสิทธิ์เช็กเอาต์ได้ถึง 14:00 ถ้าห้องว่าง ถ้าไม่ได้ ขอฝากกระเป๋าที่เคาน์เตอร์ (寄存行李) ระหว่างไปวัง'}
+  ]},
+ {d:'2026-12-11',city:'bj',title:'พระราชวังต้องห้าม → กลับบ้าน',sub:'ปักกิ่ง ครึ่งวัน',
+  stops:[
+   {t:'08:00',b:'ที่พัก → พระราชวังต้องห้าม',s:'DiDi ราว 10–15 นาที หรือเดิน',leg:'L7',key:1,tag:'no'},
+   {t:'08:30',b:'เที่ยวในวัง ราว 3 ชั่วโมง',s:'เดินจากใต้ขึ้นเหนือ ออกทางประตูเสินอู่เหมิน',p:'wumen',key:1},
+   {t:'11:45',b:'มื้อกลางวันที่หวังฝูจิ่ง',p:'wfj'},
+   {t:'13:30',b:'กลับที่พัก เอากระเป๋า',p:'hotelBJ'},
+   {t:'14:00',b:'ที่พัก → สนามบินต้าซิง',s:'ไปให้ถึงราว 15:15',leg:'L8',key:1},
+   {t:'18:15',b:'Air China CA803',s:'PNR QCMXBY',key:1,tag:'ok'},
+   {t:'22:35',b:'ถึงสุวรรณภูมิ',key:1}
+  ],
+  notes:[
+   {red:1,h:'ตั๋วพระราชวังต้องห้ามต้องจองล่วงหน้า',x:'เปิดจองล่วงหน้า 7 วัน ของวันที่ 11 เปิดให้จองแล้ว ใช้พาสปอร์ตทั้ง 3 คน · วังปิดทุกวันจันทร์ ส่วนวันที่ 11 เป็นวันศุกร์ เปิดปกติ'},
+   {h:'ถ้าจองตั๋ววังไม่ทัน',x:'ไปหอฟ้าเทียนถาน (天坛) แทน อยู่ใกล้ที่พัก ไม่ต้องจองล่วงหน้า'}
+  ]}
+];
+
+/* การเดินทางทุกช่วง — เวลาเป็นค่าประมาณ ราคาใส่เฉพาะที่มีในรีวิวที่เซฟไว้ ที่เหลือให้ดูในแอปก่อนกดเรียก */
+const LEGS=[
+ {id:'L1',d:'2026-12-05',city:'cd',h:'สนามบินเทียนฝู่ T1 → ที่พัก Anlige',when:'ส. 5 ธ.ค. ราว 23:30 (หลังรับกระเป๋า)',from:'tfu',to:'hotelCD',
+  opts:[
+   {name:'รถเรียกผ่านแอป DiDi หรือแท็กซี่',rec:1,time:'ราว 1 ชั่วโมง (สนามบินอยู่นอกเมืองมาก)',steps:[
+     'ออกจากโถงขาเข้า เดินตามป้ายจุดขึ้นรถเรียกผ่านแอป หรือคิวแท็กซี่ (ชื่อจีนด้านล่าง)',
+     'เปิด DiDi หรือ DiDi ในแอป Alipay แล้ววางชื่อจีนของที่พักเป็นปลายทาง',
+     'มากัน 3 คนกับกระเป๋าใหญ่ ให้เลือกรถประเภท 6 ที่นั่ง เพราะท้ายรถเก๋งธรรมดาอาจใส่กระเป๋าไม่พอ',
+     'ดูราคาในแอปก่อนกดเรียก · รถจะมารับที่หมายเลขช่องจอดที่แอปบอก',
+     'ถึงแล้วให้เดินเข้าไปกดลิฟต์ขึ้นชั้น 2 ไปที่ reception (จากรีวิวที่เซฟไว้ ทางเข้าดูเหมือนอพาร์ตเมนต์)'],
+    zh:['wyc','taxi','six']},
+   {name:'Metro',time:'—',steps:['ไม่แนะนำคืนนี้ ต้องต่อหลายสายพร้อมกระเป๋า และอาจหมดรอบก่อนถึงเมือง']}
+  ]},
+ {id:'L2',d:'2026-12-07',city:'cd',h:'รถตู้ไปปี้เผิงโกว (ไป-กลับ)',when:'จ. 7 ธ.ค. ทั้งวัน',from:'hotelCD',to:'bpg',
+  opts:[
+   {name:'รถตู้พร้อมคนขับ (จองแล้ว)',rec:1,time:'ไปและกลับเที่ยวละราว 4 ชั่วโมง ตามแผนในรีวิวที่เซฟไว้',steps:[
+     'วันที่ 6 ตอนเย็น ทักคนขับยืนยันเวลารับ และส่งชื่อจีนกับที่อยู่ของที่พักไปให้',
+     'นัดให้มารับหน้าที่พักบนถนน 东大街下东大街段37号',
+     'พกพาสปอร์ตทั้ง 3 เล่มไว้ซื้อตั๋วอุทยาน และพกเงินสดเผื่อ',
+     'พกขนม น้ำ และยาแก้เมารถ ทางขึ้นเขาเป็นถนนคดเคี้ยว',
+     'ถามคนขับว่าแวะกินข้าวกลางวันที่ไหน และกลับถึงเมืองประมาณกี่โมง'],
+    zh:['hotelCD','bpg']}
+  ]},
+ {id:'L3',d:'2026-12-08',city:'cq',h:'ที่พัก Anlige → สถานีเฉิงตูตะวันออก → รถไฟไปฉงชิ่ง',when:'อ. 8 ธ.ค. ออกจากที่พักราว 12:00',from:'hotelCD',to:'cdE',need:1,
+  opts:[
+   {name:'Metro สาย 2',rec:1,time:'ราว 20 นาที ไม่ต้องต่อสาย',steps:[
+     'เดินไปสถานี Metro ชุนซีลู่ · จากรีวิวที่เซฟไว้ ทางออก E1 มีบันไดเลื่อน ทางออก E2 เป็นทางเดิน และสองทางออกนี้ใกล้ที่พักที่สุด',
+     'ขึ้นสาย 2 ฝั่งที่ไปทาง 龙泉驿 ลงสถานีใต้สถานีรถไฟเฉิงตูตะวันออก',
+     'เดินตามป้ายขึ้นไปที่อาคารสถานีรถไฟได้เลย'],
+    zh:['chunxi','cdEm']},
+   {name:'รถเรียกผ่านแอป DiDi',time:'ราว 20–30 นาที',steps:['ปลายทางใส่ชื่อจีนของสถานี และเลือกรถ 6 ที่นั่งถ้ากระเป๋าเยอะ'],zh:['cdE']},
+   {name:'ที่สถานีรถไฟ',time:'ไปถึงก่อนรถออก 45–60 นาที',steps:[
+     'ทางเข้ามีจุดตรวจพาสปอร์ตกับกระเป๋า ถ้าเครื่องสแกนไม่รับพาสปอร์ต ให้ไปช่องเจ้าหน้าที่',
+     'ดูจอหาเลขขบวน จะบอกเลขประตูขึ้นรถ',
+     'ประตูขึ้นรถปิดก่อนรถออกไม่กี่นาที ไปรอที่ประตูให้ทัน',
+     'เลขตู้กับเลขที่นั่งอยู่ในใบจองหรือแอป Trip.com · วางกระเป๋าใหญ่ได้ที่ชั้นท้ายตู้'],
+    zh:['rengong','jianpiao']},
+   {name:'ตั๋วรถไฟ (ยังไม่เห็นใบจอง)',time:'ขบวน G/D ราว 1–1.5 ชั่วโมง',steps:[
+     'จองใน Trip.com หรือ Railway12306 ด้วยพาสปอร์ตทั้ง 3 คน',
+     'ต้นทางเลือก 成都东 · ปลายทางในฉงชิ่งมีหลายสถานี ถ้าเลือกได้ ลง 重庆北 หรือ 沙坪坝 จะใกล้ที่พักกว่า 重庆西',
+     'เลือกรอบที่ไปถึงราว 15:00 เพราะที่พักฉงชิ่งเช็กอินได้หลัง 15:00'],
+    zh:['cqN','spb','cqW']}
+  ]},
+ {id:'L4',d:'2026-12-08',city:'cq',h:'สถานีรถไฟฉงชิ่ง → ที่พัก Fandiao',when:'อ. 8 ธ.ค. ราว 15:00',from:'cqN',to:'hotelCQ',
+  opts:[
+   {name:'รถเรียกผ่านแอป DiDi',rec:1,time:'ราว 30–40 นาที',steps:[
+     'ออกจากสถานีตามป้ายจุดขึ้นรถเรียกผ่านแอป · สถานีใหญ่มีลานฝั่งเหนือ (北广场) กับฝั่งใต้ (南广场) ดูในแอปว่ารถมารับฝั่งไหน',
+     'ปลายทางวางชื่อจีนของที่พัก',
+     'ฉงชิ่งเป็นเมืองเนิน ตึกเดียวกันมีทางเข้าหลายชั้นบนคนละถนน ให้คนขับส่งที่ถนน 沧白路46号',
+     'หาทางเข้าไม่เจอ โทรหาที่พัก +86-13167887526'],
+    zh:['wyc','hotelCQ']},
+   {name:'Metro',time:'—',steps:['สถานีที่ใกล้ที่พักที่สุดคือเสี่ยวสือจื้อ แต่สถานีในฉงชิ่งลึกและมีบันไดเยอะ ไม่แนะนำถ้าลากกระเป๋าใหญ่'],zh:['xsz']}
+  ]},
+ {id:'L5',d:'2026-12-10',city:'cq',h:'ที่พัก Fandiao → สนามบินเจียงเป่ย T3',when:'พฤ. 10 ธ.ค. ออกราว 12:00 · เครื่องออก 15:40',from:'hotelCQ',to:'ckg',
+  opts:[
+   {name:'รถเรียกผ่านแอป DiDi',rec:1,time:'ราว 40 นาที เผื่อรถติด',steps:[
+     'ปลายทางต้องเป็น T3 เพราะ Air China ออกจาก T3 ตามตั๋ว',
+     'ไปถึงก่อนเครื่องออกราว 2 ชั่วโมง เคาน์เตอร์โหลดกระเป๋าไฟลต์ในประเทศปิดก่อนเครื่องออกราว 45 นาที',
+     'เช็กอินออนไลน์ได้ถึง 14:40 แต่ยังต้องไปโหลดกระเป๋าที่เคาน์เตอร์ Air China',
+     'ไฟลต์ในประเทศจีน พาวเวอร์แบงก์ต้องมีเครื่องหมาย 3C ถ้าไม่มีจะถูกยึดที่จุดตรวจ'],
+    zh:['ckg']},
+   {name:'Metro',time:'ราว 1 ชั่วโมง',steps:['จากสถานีเสี่ยวสือจื้อ นั่งสาย 6 แล้วต่อสาย 10 ไปสถานีสนามบิน T3 · ลากกระเป๋าจะเหนื่อย ใช้เป็นทางสำรองตอนรถติดหนัก'],zh:['xsz']}
+  ]},
+ {id:'L6',d:'2026-12-10',city:'bj',h:'สนามบินต้าซิง → ที่พัก Renren (เฉียนเหมิน)',when:'พฤ. 10 ธ.ค. ลงเครื่อง 18:30',from:'pkx',to:'hotelBJ',
+  opts:[
+   {name:'รถไฟฟ้าสนามบิน + DiDi',rec:1,time:'รวมราว 1–1.25 ชั่วโมง',steps:[
+     'รับกระเป๋าก่อน (Trip.com ระบุว่าต้องรับกระเป๋าออกมาเอง)',
+     'เดินตามป้ายรถไฟฟ้าสนามบินต้าซิง ซื้อตั๋วที่ตู้หรือเคาน์เตอร์ · รีวิวที่เซฟไว้จ่ายค่า Metro เข้าเมือง 35 หยวน',
+     'นั่งไปสถานีเฉ่าเฉียว ราว 20 นาที',
+     'ออกจากสถานีแล้วเรียก DiDi ไปที่พัก ราว 25–30 นาที'],
+    zh:['dxline','caoqiao','hotelBJ']},
+   {name:'DiDi หรือแท็กซี่ตรงจากสนามบิน',time:'ราว 1 ชั่วโมง',steps:['ง่ายสุด ไม่ต้องลากกระเป๋าต่อรถ แต่แพงกว่า ดูราคาในแอปก่อนกด · ตามป้ายจุดขึ้นรถเรียกผ่านแอป'],zh:['wyc','hotelBJ']},
+   {name:'ถึงที่พัก',time:'',steps:['ที่พักอยู่ใกล้สถานี Metro เฉียนเหมิน สาย 2 · ตอนเช็กอินขอเช็กเอาต์สายถึง 14:00 (ใบจองมีสิทธิ์ถ้าห้องว่าง)'],zh:['qianmen']}
+  ]},
+ {id:'L7',d:'2026-12-11',city:'bj',h:'ที่พัก → พระราชวังต้องห้าม → หวังฝูจิ่ง',when:'ศ. 11 ธ.ค. ออกราว 08:00',from:'hotelBJ',to:'wumen',need:1,
+  opts:[
+   {name:'DiDi ไปจุดตรวจตงหัวเหมิน',rec:1,time:'ราว 10–15 นาที',steps:[
+     'พกพาสปอร์ตตัวจริงทั้ง 3 เล่ม ใช้แทนตั๋วเข้าวัง',
+     'จากโพสต์ที่เซฟไว้: เข้าทางประตูตงหัวเหมิน จุดตรวจใช้เวลาไม่นาน แล้วเดินเลาะมาเข้าทางเดียวกันที่ประตูอู่เหมิน ส่วนทางเทียนอันเหมินจุดตรวจเข้มและใช้เวลานาน',
+     'ถ้านั่ง Metro: ลงสถานีจินอวี่หูท่ง ทางออก C แล้วเดินมาที่ตงหัวเหมิน',
+     'ในวังเดินจากใต้ขึ้นเหนือ ออกทางประตูเสินอู่เหมินด้านเหนือ',
+     'จากประตูเสินอู่เหมิน เรียก DiDi ไปหวังฝูจิ่งราว 10 นาที'],
+    zh:['dhm','wumen','jyht','swm']}
+  ]},
+ {id:'L8',d:'2026-12-11',city:'bj',h:'ที่พัก Renren → สนามบินต้าซิง',when:'ศ. 11 ธ.ค. ออก 14:00 · เครื่องออก 18:15',from:'hotelBJ',to:'pkx',
+  opts:[
+   {name:'DiDi ไปเฉ่าเฉียว + รถไฟฟ้าสนามบิน',rec:1,time:'รวมราว 1–1.25 ชั่วโมง',steps:[
+     'เรียก DiDi จากที่พักไปสถานีเฉ่าเฉียว ราว 25–30 นาที',
+     'นั่งรถไฟฟ้าสนามบินต้าซิงไปสนามบิน ราว 20 นาที',
+     'ไปให้ถึงราว 15:15 (3 ชั่วโมงก่อนเครื่องออก) เคาน์เตอร์ไฟลต์ต่างประเทศปิดก่อนเครื่องออกราว 1 ชั่วโมง',
+     'เช็กอินออนไลน์ได้ถึง 16:15 · โหลดกระเป๋าที่เคาน์เตอร์ Air China'],
+    zh:['caoqiao','dxline','pkx']},
+   {name:'DiDi หรือแท็กซี่ตรงไปสนามบิน',time:'ราว 1 ชั่วโมง',steps:['บ่ายวันศุกร์รถอาจติด ถ้าเลือกทางนี้ให้ออกเร็วขึ้นเป็นราว 13:30'],zh:['pkx']}
+  ]}
+];
+
+const DOCS=[
+ {h:'✈️ ขาไป กรุงเทพฯ → เฉิงตู',city:'cd',kv:[['เที่ยวบิน','Sichuan Airlines 3U3936'],['ออก','ส. 5 ธ.ค. 18:20 สุวรรณภูมิ'],['ถึง','22:20 เฉิงตูเทียนฝู่ T1'],['PNR','PGSRZ8'],['Trip.com','1658117376395876'],['E-ticket','ลักขณา 876-3944359493\nKarnthida 876-3944359494\nKiradech 876-3944359495'],['กระเป๋า','ถือขึ้น 8 กก. · โหลด 23 กก. ต่อคน']]},
+ {h:'🏨 Anlige New Chinese Apartment',city:'cd',p:'hotelCD',kv:[['เข้า','ส. 5 ธ.ค. หลัง 14:00'],['ออก','อ. 8 ธ.ค. ก่อน 14:00'],['ห้อง','Luxury City View Smart Room (เตียงคู่) · 3 คืน'],['ค่าห้อง','CNY 626 จ่ายที่โรงแรม'],['ยกเลิก','ฟรีถึง 5 ธ.ค. 20:00'],['ยืนยัน','1658116828389116'],['โทร','+86-18108172496']]},
+ {h:'🚐 รถตู้ปี้เผิงโกว',city:'cd',p:'bpg',kv:[['วัน','จ. 7 ธ.ค. เต็มวัน'],['สถานะ','จองแล้วตามที่ลักขณาแจ้ง (ไม่มีใบจองในไฟล์)'],['คนขับ','จดชื่อ / WeChat / เวลารับไว้ในแท็บค่าใช้จ่ายช่องหมายเหตุได้']]},
+ {h:'🚄 รถไฟ เฉิงตู → ฉงชิ่ง',city:'cq',need:1,kv:[['วัน','อ. 8 ธ.ค.'],['สถานะ','ยังไม่เห็นตั๋ว — ถ้าจองแล้ว ส่งใบจองมาเติมได้']]},
+ {h:'🏨 Fandiao Homestay (หงหยาต้ง)',city:'cq',p:'hotelCQ',kv:[['เข้า','อ. 8 ธ.ค. หลัง 15:00'],['ออก','พฤ. 10 ธ.ค. ก่อน 12:00'],['ห้อง','Luxury River View King · 2 คืน'],['ค่าห้อง','THB 2,251.84 จ่ายแล้ว'],['ยกเลิก','ฟรีถึง 8 ธ.ค. 12:00'],['ยืนยัน','1658116828457462'],['โทร','+86-13167887526']]},
+ {h:'✈️ ฉงชิ่ง → ปักกิ่ง',city:'bj',kv:[['เที่ยวบิน','Air China CA8677'],['ออก','พฤ. 10 ธ.ค. 15:40 เจียงเป่ย T3'],['ถึง','18:30 ปักกิ่งต้าซิง'],['PNR','QCMXBY'],['Trip.com','1658117376608292'],['เช็กอินออนไลน์','8 ธ.ค. 15:40 – 10 ธ.ค. 14:40'],['กระเป๋า','ถือขึ้น 5 กก. · โหลด 23 กก. ต่อคน']]},
+ {h:'🏨 Beijing Renren Grand Hotel (เฉียนเหมิน)',city:'bj',p:'hotelBJ',kv:[['เข้า','พฤ. 10 ธ.ค. หลัง 15:00'],['ออก','ศ. 11 ธ.ค. ก่อน 12:00 (ขอถึง 14:00 ได้ถ้าห้องว่าง)'],['ห้อง','Premium Queen Room · 1 คืน'],['ค่าห้อง','CNY 248 จ่ายแล้ว'],['ยกเลิก','ฟรีถึง 10 ธ.ค. 12:00 หลังจากนั้นไม่คืนเงิน'],['เลขจอง','1658116853994840'],['โทร','+86-10-67029343']]},
+ {h:'🏯 ตั๋วพระราชวังต้องห้าม',city:'bj',need:1,kv:[['วัน','ศ. 11 ธ.ค. รอบเช้า'],['สถานะ','ต้องจองล่วงหน้า ยังไม่เห็นตั๋ว']]},
+ {h:'✈️ ปักกิ่ง → กรุงเทพฯ',city:'bj',kv:[['เที่ยวบิน','Air China CA803'],['ออก','ศ. 11 ธ.ค. 18:15 ปักกิ่งต้าซิง'],['ถึง','22:35 สุวรรณภูมิ'],['PNR','QCMXBY'],['E-ticket','ลักขณา 999-6709504361\nKarnthida 999-6709504362\nKiradech 999-6709504363'],['เช็กอินออนไลน์','10 ธ.ค. 06:15 – 11 ธ.ค. 16:15']]}
+];
+
+const CHECK=[
+ ['พาสปอร์ตทั้ง 3 เล่ม','ใช้ทุกที่ ทั้งรถไฟ สถานที่ท่องเที่ยว เช็กอิน'],
+ ['บันทึกไฟล์หน้านี้ลง iPhone แบบออฟไลน์','ในจีนเปิด Google Drive ไม่ได้ถ้า eSIM ไม่ใช่แบบโรมมิ่ง — เปิดจาก Drive แล้วกด "ทำให้ใช้งานแบบออฟไลน์ได้" หรือบันทึกลงแอป "ไฟล์"'],
+ ['eSIM สำหรับจีน','รีวิวที่เซฟไว้ใช้ Vacay เน็ตไม่จำกัด รวมประกันเดินทาง 539 บาท'],
+ ['ผูกบัตรเครดิตกับ Alipay และ WeChat Pay','ลองจ่ายในไทยให้ผ่านก่อน 1 ครั้ง · DiDi เรียกผ่าน Alipay ได้'],
+ ['แลกเงินสดหยวน','ไว้จ่ายร้านเล็กที่ไม่รับสแกน และค่าใช้จ่ายที่ปี้เผิงโกว'],
+ ['พาวเวอร์แบงก์ต้องมีเครื่องหมาย 3C','ไฟลต์ในประเทศจีน (10 ธ.ค.) ยึดพาวเวอร์แบงก์ที่ไม่มีเครื่องหมายนี้ · ใส่กระเป๋าถือเท่านั้น ห้ามโหลด'],
+ ['จองตั๋วพระราชวังต้องห้าม 11 ธ.ค.','ด่วนที่สุด'],
+ ['จองตั๋วแพนด้า 6 ธ.ค.',''],
+ ['ตั๋วรถไฟเฉิงตู → ฉงชิ่ง 8 ธ.ค.','ถ้ายังไม่ได้จอง'],
+ ['ยืนยันเวลารับกับคนขับรถตู้ปี้เผิงโกว','ทักวันที่ 6 ตอนเย็น'],
+ ['ทักโรงแรมเฉิงตูว่าจะถึงราวเที่ยงคืน',''],
+ ['เสื้อกันหนาวตัวหนา','ใช้ที่ปี้เผิงโกวกับปักกิ่ง · หมวก ถุงมือ ลิปมัน ครีมทาผิว']
+];
+
+const APPS=[
+ ['Amap (高德地图)','แผนที่และนำทาง Google Maps ในจีนไม่แม่น'],
+ ['Alipay','จ่ายเงิน + เรียก DiDi / ซื้อตั๋ว Metro ในแอปได้'],
+ ['WeChat','คุยกับโรงแรม · จ่ายเงิน · มินิโปรแกรมจองตั๋ว'],
+ ['DiDi','เรียกรถ'],
+ ['Trip.com','ดูใบจองทั้งหมด · จองรถไฟ/ตั๋วสถานที่'],
+ ['MojiWeather','พยากรณ์อากาศ'],
+ ['Railway12306','ตั๋วรถไฟทางการ'],
+ ['ChatGPT','แปลเมนู/ป้าย — ใช้ได้เมื่อ eSIM เป็นแบบโรมมิ่ง'],
+ ['Meitu','แต่งรูป']
+];
+const CATS=['อาหาร','เดินทาง','ค่าเข้า','ของฝาก','ที่พัก','อื่น ๆ'];
+/* ค่าใช้จ่ายที่รู้จากใบจองแล้ว — แสดงเฉย ๆ แก้ไม่ได้ (ตั๋วเครื่องบินไม่มีราคาในเอกสาร จึงไม่ได้ใส่) */
+const FIXED=[
+ {n:'ที่พักเฉิงตู 3 คืน (จ่ายที่โรงแรม)',a:626,c:'CNY',day:'2026-12-05',cat:'ที่พัก'},
+ {n:'ที่พักฉงชิ่ง 2 คืน (จ่ายแล้วตอนจอง)',a:2251.84,c:'THB',day:'2026-12-08',cat:'ที่พัก'},
+ {n:'ที่พักปักกิ่ง 1 คืน (จ่ายแล้วตอนจอง)',a:248,c:'CNY',day:'2026-12-10',cat:'ที่พัก'}
+];
+
+/* ================= ตัวช่วย ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const WD=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const dt=s=>new Date(s+'T00:00:00');
+const dLabel=s=>{const x=dt(s);return WD[x.getDay()]+' '+x.getDate()+' ธ.ค.'};
+const todayStr=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+const fmt=n=>n.toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionDigits:2});
+const store={get:(k,d)=>{try{const v=localStorage.getItem('cn2026.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>localStorage.setItem('cn2026.'+k,JSON.stringify(v))};
+
+/* ================= หน้าแผน ================= */
+let cur=0;
+function renderCount(){
+  const t=dt(todayStr()),a=dt(DAYS[0].d),b=dt(DAYS[DAYS.length-1].d),el=$('#count');
+  const n=Math.round((a-t)/864e5);
+  if(t<a) el.textContent='อีก '+n+' วันออกเดินทาง';
+  else if(n===0) el.textContent='ออกเดินทางวันนี้ ✈️';
+  else if(t<=b) el.textContent='วันที่ '+(Math.round((t-a)/864e5)+1)+' ของทริป';
+  else el.textContent='จบทริปแล้ว';
+}
+function renderDays(){
+  const td=todayStr();
+  $('#days').innerHTML=DAYS.map((d,i)=>`<button class="${i===cur?'on':''} ${d.d===td?'today':''}" style="--dc:${CITY[d.city].c}" data-i="${i}"><i>${CITY[d.city].zh[0]}</i>${dLabel(d.d)}</button>`).join('');
+  $('#days').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  const on=$('#days .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+}
+const TAG={ok:'<span class="tag ok">จองแล้ว</span>',no:'<span class="tag no">ยังไม่เห็นใบจอง</span>'};
+const CITYTH={bkk:'กรุงเทพฯ',cd:'เฉิงตู',cq:'ฉงชิ่ง',bj:'ปักกิ่ง'};
+function go(i){if(i<0||i>=DAYS.length)return;cur=i;renderDays();renderDay();window.scrollTo({top:0})}
+function renderDay(){
+  const d=DAYS[cur],c=CITY[d.city],md=DAYMEDIA[cur]||{sights:[],maps:[]};
+  document.documentElement.style.setProperty('--c',c.c);
+  const pv=DAYS[cur-1],nx=DAYS[cur+1];
+  $('#sign').innerHTML=`<div class="dn"><i>${cur+1}</i>วันที่ ${cur+1} จาก ${DAYS.length} · ${dLabel(d.d)}</div>
+    <div class="hz">${c.zh}</div><div class="tt">${esc(d.title)}</div><div class="sb">${esc(d.sub)}</div>
+    <div class="count" id="count"></div><div class="trip">成都 › 重庆 › 北京 · 5–11 ธ.ค. 2569 · ลักขณา · Karnthida · Kiradech</div>`;
+  renderCount();
+  $('#rail').innerHTML=`<button class="pv" ${pv?'':'disabled'}>← ${pv?esc(CITYTH[pv.city]+' '+dLabel(pv.d)):'เริ่มทริป'}</button><em>วันนี้ในแผน</em><button class="nx" ${nx?'':'disabled'}>${nx?esc(CITYTH[nx.city]+' '+dLabel(nx.d)):'กลับบ้าน'} →</button>`;
+  $('#rail .pv').onclick=()=>go(cur-1);$('#rail .nx').onclick=()=>go(cur+1);
+  const H=PHOTO[md.hero];
+  const sights=md.sights.map(k=>{const S=SIGHT[k],P=PHOTO[S.ph||k],pl=PLACE[S.p];return `<div class="card">
+    ${P?`<div class="ph"><img src="${P.f}" alt="" loading="lazy"><span class="cap">ภาพ ${esc(P.cr)}</span></div>`:''}
+    <div class="cb"><b>${esc(pl.th)}</b><div class="z">${esc(pl.zh)}</div><p>${esc(S.x)}</p>
+    <div class="lk">${amapUrl(S.p)?`<a href="${amapUrl(S.p)}" target="_blank" rel="noopener">เปิดใน 高德 Amap</a>`:''}<button class="zhbtn2" data-p="${S.p}">ชื่อจีนตัวใหญ่</button></div></div></div>`}).join('');
+  const used=[md.hero,...md.sights.map(k=>SIGHT[k].ph||k)];
+  $('#day').innerHTML=`
+  ${H?`<div class="hero"><img src="${H.f}" alt=""><span class="cap">ภาพ ${esc(H.cr)}</span></div>`:''}
+  ${(d.notes||[]).map(n=>`<div class="note ${n.red?'red':''}"><b>${esc(n.h)}</b><br>${esc(n.x)}</div>`).join('')}
+  <h2>เส้นทางวันนี้</h2>
+  <div class="tl"><ul class="stops">${d.stops.map(s=>{const p=s.p&&PLACE[s.p];return `<li class="${s.key?'key':''}"><div class="t">${esc(s.t)}</div><div class="dot"></div><div class="w"><b>${esc(s.b)}</b>${s.s?`<div class="s">${esc(s.s)}</div>`:''}${p?`<button class="zhbtn" data-p="${s.p}">${esc(p.zh)}</button>${amA(s.p)}`:''}${s.leg?`<div><button class="legbtn" data-leg="${s.leg}">🧭 วิธีเดินทางละเอียด</button></div>`:''}${s.tag?`<div class="tags">${TAG[s.tag]}</div>`:''}</div></li>`}).join('')}</ul></div>
+  ${d.alt?`<div class="alt"><b>ทางเลือก</b><br>${esc(d.alt)}</div>`:''}
+  ${sights?`<h2>ที่เที่ยว</h2><div class="cards">${sights}</div>`:''}
+  ${md.maps.length?`<h2>แผนที่วันนี้</h2>${md.maps.map(id=>mapHtml(id)).join('<div style="height:12px"></div>')}
+  <p class="amnote">แตะหมุดหรือปุ่ม 高德 เพื่อค้นชื่อจีนในแอป Amap · ★ คือที่พัก · ตำแหน่งบนภาพเป็นค่าประมาณ</p>`:''}
+  <p class="small muted" style="margin:14px 2px">ที่เที่ยวเขียนไว้คร่าว ๆ ปรับได้ตามแรงเด็ก · การเดินทางละเอียดอยู่ในแท็บ 🧭 เดินทาง</p>
+  <div class="credits">ภาพจาก Wikimedia Commons: ${photoCredit(used)} · แผนที่ © OpenStreetMap contributors</div>`;
+  bindZh($('#day'));
+  $('#day').querySelectorAll('.zhbtn2').forEach(b=>b.onclick=()=>openZh(b.dataset.p));
+  $('#day').querySelectorAll('.legbtn').forEach(b=>b.onclick=()=>goLeg(b.dataset.leg));
+}
+function renderTripMap(){
+  $('#tripMap').innerHTML=mapHtml('trip',{line:['bkk','hotelCD','hotelCQ','hotelBJ','bkk'],label:{bkk:'กรุงเทพฯ 5 · 11',hotelCD:'成都 เฉิงตู 5–8',hotelCQ:'重庆 ฉงชิ่ง 8–10',hotelBJ:'北京 ปักกิ่ง 10–11'},side:{hotelCD:'l',bkk:'l'}})
+   +'<p class="amnote">5 ธ.ค. บินเข้าเฉิงตู · 8 ธ.ค. รถไฟไปฉงชิ่ง · 10 ธ.ค. บินไปปักกิ่ง · 11 ธ.ค. บินกลับ · เส้นประเป็นแนวคร่าว ๆ ไม่ใช่เส้นทางจริง</p>';
+}
+
+/* ป๊อปอัปชื่อจีนตัวใหญ่ */
+let zhText='';
+function bindZh(root){root.querySelectorAll('.zhbtn').forEach(b=>b.onclick=()=>openZh(b.dataset.p))}
+function openZh(k){const p=PLACE[k];zhText=p.zh+(p.addr?'\n'+p.addr:'');$('#zhTh').textContent=p.th;$('#zhBig').textContent=p.zh;$('#zhAddr').textContent=p.addr||'';$('#zhCopy').textContent='คัดลอก';const u=amapUrl(k),z=$('#zhAmap');z.style.visibility=u?'visible':'hidden';if(u)z.href=u;$('#zhDlg').showModal()}
+$('#zhClose').onclick=()=>$('#zhDlg').close();
+$('#zhCopy').onclick=async()=>{const t=$('#zhAddr').textContent||$('#zhBig').textContent;try{await navigator.clipboard.writeText(t);$('#zhCopy').textContent='คัดลอกแล้ว ✓'}catch(e){$('#zhCopy').textContent='คัดลอกไม่ได้'}};
+
+/* ================= หน้าเดินทาง ================= */
+function renderLegs(){
+  $('#legs').innerHTML=LEGS.map(L=>`<div class="leg" id="leg-${L.id}" style="--dc:${CITY[L.city].c}">
+    <h4>${esc(L.h)}</h4><div class="when">${esc(L.when)}</div>
+    <div class="ft">${L.need?TAG.no:''}</div>
+    ${L.opts.map(o=>`<div class="opt ${o.rec?'rec':''}"><div class="on"><b>${esc(o.name)}</b><span>${esc(o.time||'')}</span></div>
+      <ol>${o.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+      ${o.zh?`<div class="zhrow">${o.zh.map(k=>`<button class="zhbtn" data-p="${k}">${esc(PLACE[k].zh)}</button>`).join('')}</div>`:''}</div>`).join('')}
+  </div>`).join('');
+  bindZh($('#legs'));
+}
+function goLeg(id){
+  document.querySelector('nav.tabs button[data-p="move"]').click();
+  const el=document.getElementById('leg-'+id);if(!el)return;
+  el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+}
+
+/* ================= หน้าใบจอง ================= */
+function renderDocs(){
+  $('#docs').innerHTML=DOCS.map(x=>`<div class="doc" style="--dc:${x.need?'var(--no)':CITY[x.city].c}"><h4>${esc(x.h)} ${x.need?TAG.no:''}</h4><div class="kv">${x.kv.map(([k,v])=>`<span>${esc(k)}</span><span>${esc(v).replace(/\n/g,'<br>')}</span>`).join('')}</div>${x.p?`<button class="zhbtn" data-p="${x.p}">${esc(PLACE[x.p].zh)}</button>`:''}</div>`).join('');
+  bindZh($('#docs'));
+}
+
+/* ================= หน้าเตรียมตัว ================= */
+function renderChecks(id,list,key){
+  const done=store.get(key,{});
+  $(id).innerHTML=list.map(([h,s],i)=>`<li><input type="checkbox" id="${key}${i}" ${done[i]?'checked':''}><label for="${key}${i}">${esc(h)}${s?`<span class="s">${esc(s)}</span>`:''}</label></li>`).join('');
+  $(id).querySelectorAll('input').forEach((c,i)=>c.onchange=()=>{const d=store.get(key,{});d[i]=c.checked;store.set(key,d)});
+}
+
+/* ================= หน้าค่าใช้จ่าย ================= */
+let filt='all',editing=null;
+const rate=()=>+store.get('rate',4.5)||4.5;
+const toTHB=e=>e.c==='CNY'?e.a*rate():e.a;
+const toCNY=e=>e.c==='THB'?e.a/rate():e.a;
+function renderMoney(){
+  const ex=store.get('exp',[]),all=[...FIXED.map(f=>({...f,fixed:1})),...ex];
+  const tTHB=all.reduce((s,e)=>s+toTHB(e),0),tCNY=all.reduce((s,e)=>s+toCNY(e),0);
+  const td=todayStr(),today=all.filter(e=>e.day===td).reduce((s,e)=>s+toCNY(e),0);
+  $('#sum').innerHTML=`<div><span>รวมทั้งทริป</span><b>฿${fmt(Math.round(tTHB))}</b><span>≈ ¥${fmt(Math.round(tCNY))}</span></div><div><span>วันนี้</span><b>¥${fmt(Math.round(today))}</b><span>≈ ฿${fmt(Math.round(today*rate()))}</span></div>`;
+  const days=[...new Set(all.map(e=>e.day))].sort();
+  $('#chips').innerHTML=`<button data-f="all" class="${filt==='all'?'on':''}">ทั้งหมด</button>`+DAYS.map(d=>`<button data-f="${d.d}" class="${filt===d.d?'on':''}">${dLabel(d.d)}</button>`).join('')+CATS.map(c=>`<button data-f="c:${c}" class="${filt==='c:'+c?'on':''}">${c}</button>`).join('');
+  $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;renderMoney()});
+  const shown=all.filter(e=>filt==='all'||e.day===filt||('c:'+e.cat)===filt).sort((a,b)=>(b.day||'').localeCompare(a.day||'')||(b.ts||0)-(a.ts||0));
+  $('#exp').innerHTML=shown.length?shown.map(e=>`<li class="${e.fixed?'fixed':''}" data-id="${e.id||''}"><span>${esc(e.n)}</span><span class="a">${e.c==='CNY'?'¥':'฿'}${fmt(e.a)}</span><span class="m">${dLabel(e.day)} · ${esc(e.cat)}${e.note?' · '+esc(e.note):''}${e.fixed?' · จากใบจอง':''}</span><span class="m a">${e.c==='CNY'?'≈ ฿'+fmt(Math.round(toTHB(e))):'≈ ¥'+fmt(Math.round(toCNY(e)))}</span></li>`).join(''):'<li class="fixed"><span class="muted">ยังไม่มีรายการ</span></li>';
+  $('#exp').querySelectorAll('li[data-id]:not(.fixed)').forEach(li=>{if(li.dataset.id)li.onclick=()=>openExp(li.dataset.id)});
+  $('#rate').value=rate();
+}
+function seg(id,v){$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+$('#eCur').querySelectorAll('button').forEach(b=>b.onclick=()=>seg('#eCur',b.dataset.v));
+$('#eDay').innerHTML=DAYS.map(d=>`<option value="${d.d}">${dLabel(d.d)}</option>`).join('');
+$('#eCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+function openExp(id){
+  const ex=store.get('exp',[]),e=id?ex.find(x=>x.id===id):null;editing=e?id:null;
+  $('#eTitle').textContent=e?'แก้รายการ':'จดค่าใช้จ่าย';
+  $('#eName').value=e?e.n:'';$('#eAmt').value=e?e.a:'';$('#eNote').value=e?(e.note||''):'';
+  const td=todayStr();$('#eDay').value=e?e.day:(DAYS.some(d=>d.d===td)?td:DAYS[0].d);
+  $('#eCat').value=e?e.cat:'อาหาร';seg('#eCur',e?e.c:'CNY');
+  $('#eDel').style.visibility=e?'visible':'hidden';$('#eDlg').showModal();
+}
+$('#fab').onclick=()=>openExp(null);
+$('#eCancel').onclick=()=>$('#eDlg').close();
+$('#eDel').onclick=()=>{if(!confirm('ลบรายการนี้?'))return;store.set('exp',store.get('exp',[]).filter(x=>x.id!==editing));$('#eDlg').close();renderMoney()};
+$('#eForm').onsubmit=ev=>{
+  const a=parseFloat($('#eAmt').value);if(!(a>0)){ev.preventDefault();$('#eAmt').focus();return}
+  const ex=store.get('exp',[]),c=$('#eCur .on').dataset.v;
+  const rec={n:$('#eName').value.trim()||'ไม่ระบุ',a,c,day:$('#eDay').value,cat:$('#eCat').value,note:$('#eNote').value.trim()};
+  if(editing){const i=ex.findIndex(x=>x.id===editing);ex[i]={...ex[i],...rec}}else ex.push({...rec,id:Date.now().toString(36),ts:Date.now()});
+  store.set('exp',ex);renderMoney();
+};
+$('#rate').onchange=()=>{const v=parseFloat($('#rate').value);if(v>0){store.set('rate',v);renderMoney()}};
+$('#bReset').onclick=()=>{if(confirm('ล้างรายการที่จดเองทั้งหมด? (รายการจากใบจองยังอยู่)')){store.set('exp',[]);renderMoney()}};
+$('#bCsv').onclick=()=>{
+  const all=[...FIXED,...store.get('exp',[])],q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const csv='\ufeffวันที่,รายการ,หมวด,จำนวน,สกุลเงิน,บาท(ประมาณ),หมายเหตุ\n'+all.map(e=>[e.day,e.n,e.cat,e.a,e.c,Math.round(toTHB(e)*100)/100,e.note].map(q).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ค่าใช้จ่าย-จีน-2569.csv';a.click();
+};
+
+/* ================= แท็บ ================= */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+b.dataset.p));
+  document.body.classList.toggle('money',b.dataset.p==='money');
+  if(b.dataset.p==='money')renderMoney();
+  window.scrollTo({top:0});
+});
+
+/* เปิดมาเจอวันนี้ก่อน ถ้าอยู่ในช่วงทริป */
+{const i=DAYS.findIndex(d=>d.d===todayStr());if(i>=0)cur=i}
+renderDays();renderDay();renderLegs();renderTripMap();renderDocs();
+renderChecks('#chk',CHECK,'chk');renderChecks('#apps',APPS,'app');
+/* เปิดแท็บตรงด้วย #docs #prep #money ได้ */
+{const b=document.querySelector('nav.tabs button[data-p="'+location.hash.slice(1)+'"]');if(b)b.click()}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
